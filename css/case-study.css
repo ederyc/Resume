@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Case study pages (steadyhand.html, magetender.html)
+   Case study pages (magetender.html, elaborate-backgrounds.html, haul-board.html)
    Loaded after style.css, which supplies the palette tokens, the skip link,
    the hover frame and the global focus ring.
 
@@ -68,13 +68,23 @@
   line-height: 1;
   color: var(--ink);
   text-decoration: none;
-  transition: color 0.3s var(--ease-ui), text-shadow 0.6s var(--ease-ui);
+  transition: color 0.3s var(--ease-ui), filter 0.6s var(--ease-ui);
 }
+
+/* the kid from the hero sketch (assets/icons/kid.svg), drawn in the link's color */
+.rail-logo svg {
+  width: 54%;
+  height: 54%;
+  transition: transform 0.4s var(--ease-ui);
+}
+
+.rail-logo:hover svg,
+.rail-logo:focus-visible svg { transform: rotate(-6deg) scale(1.06); }
 
 .rail-logo:hover,
 .rail-logo:focus-visible {
   color: var(--gold);
-  text-shadow: 0 0 18px rgba(217, 164, 65, 0.55);
+  filter: drop-shadow(0 0 10px rgba(217, 164, 65, 0.55));
 }
 
 .rail-nav {

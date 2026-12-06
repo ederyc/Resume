@@ -7,8 +7,9 @@
 <meta name="description" content="Portfolio of Eder Yepez Cuevas: game development, front-end engineering, and user-centered design.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,500..700,0..100,0..1;1,9..144,500..700,0..100,0..1&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+<link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <meta name="theme-color" content="#F3EBDC">
 <!-- Link previews (LinkedIn, Slack, iMessage, …). They need absolute URLs: if the site moves, replace https://ederyc.github.io/Resume/ in every page. -->
@@ -151,13 +152,19 @@
       </script>
 
       <div class="hero-content">
-        <p class="hero-eyebrow intro-anim" style="animation-delay: 0ms;">Game developer &middot; Lodi, California</p>
-        <h1 class="hero-title intro-anim" style="animation-delay: 90ms;">Hey, I&rsquo;m Eder.</h1>
-        <p class="hero-lede intro-anim" style="animation-delay: 200ms;">I design and build games and the tools around them, then test them until they hold up. My latest, <a href="magetender.html">MageTender</a>, is out now on Steam.</p>
+        <p class="hero-eyebrow intro-anim" style="animation-delay: 0ms;">Designer &amp; developer &middot; Lodi, California</p>
+        <h1 class="hero-title intro-anim" style="animation-delay: 90ms;" data-wobble>Hey, I&rsquo;m <span class="hero-name">Eder</span>.</h1>
+        <p class="hero-lede intro-anim" style="animation-delay: 200ms;">Fresh out of UC Santa Cruz with <a href="magetender.html">one game on Steam</a> and a habit of building tools.<span class="hero-lede-more"> I <mark class="hero-hl">test everything until it holds up</mark>.</span></p>
         <div class="hero-actions intro-anim" style="animation-delay: 300ms;">
           <a class="hero-btn hero-btn-primary" href="#game-design">See my work</a>
           <a class="hero-btn hero-btn-quiet" href="assets/resume.pdf">Resume</a>
         </div>
+      </div>
+
+      <!-- A pencil note on the wall pointing at the laptop. js/hero-fx.js pins it to the scene. -->
+      <div class="hero-note" aria-hidden="true">
+        <span class="hero-note-text">my game!</span>
+        <svg class="hero-note-arrow" viewBox="0 0 120 60"><path class="pencil-stroke" d="M4 40 C 30 52, 70 50, 104 22"/><path class="pencil-stroke" d="M90 18 L 105 21 L 99 35"/></svg>
       </div>
 
       <div class="hero-foot">
@@ -171,7 +178,12 @@
 
     <div class="intro-hero" id="about">
       <p class="hero-credit">Scene: Desk by the Window, from my project Elaborate Backgrounds</p>
-      <p class="intro-bio intro-anim" style="animation-delay: 320ms;">I studied computer game design at UC Santa Cruz and graduated in 2026. With a five-person team I shipped MageTender on Steam, where I built the combat system and the accessibility features and sat through a lot of playtests. The habit I took from it: watch people use the thing, find where it breaks, fix it, and check again. Below are the games and tools I&rsquo;ve made, and most of them you can try in your browser.</p>
+      <div class="bio-card intro-anim" style="animation-delay: 320ms;" data-bio-card>
+        <span class="bio-tape bio-tape-left" aria-hidden="true"></span>
+        <span class="bio-tape bio-tape-right" aria-hidden="true"></span>
+        <p class="intro-bio">I studied computer game design at UC Santa Cruz and graduated in 2026. With a five-person team I shipped <span class="mark-circle">my first game</span>, MageTender, on Steam: I built its combat system and accessibility features and sat through a lot of playtests. The habit I took from it: watch people use the thing, <span class="mark-under">find where it breaks, fix it, and check again</span>. Since then I&rsquo;ve built interface projects and tools, and most of them you can try in your browser.</p>
+        <svg class="bio-doodle" aria-hidden="true"><use href="assets/icons/kid.svg#kid"></use></svg>
+      </div>
 
       <!-- The sections shelf: each tag is the link; the 3D objects standing on the plank are
            drawn by js/shelf.js (the small icons are what shows without WebGL). -->
@@ -217,11 +229,11 @@
 
     <p class="category-intro"></p>
 
-    <!-- Magetender feature card. The sign, items and tilt are in js/magetender.js; every image is the game's own pixel art at native size (assets/magetender/). -->
+    <!-- MageTender feature card. The sign, items and tilt are in js/magetender.js; every image is the game's own pixel art at native size (assets/magetender/). -->
     <article class="mt-card" data-mt-card>
       <div class="mt-copy">
         <h3 class="mt-title">
-          <span class="visually-hidden">Magetender</span>
+          <span class="visually-hidden">MageTender</span>
           <span class="mt-sign" data-mt-sign data-src="assets/magetender/sign.png" aria-hidden="true">
             <img class="mt-sign-still" src="assets/magetender/sign.png" alt="" width="576" height="296">
           </span>
@@ -253,7 +265,7 @@
       <div class="mt-art" data-mt-art>
         <div class="mt-frame">
           <div class="mt-face">
-            <img src="assets/magetender/keyart.png" alt="Magetender's title screen: the logo over a timber-framed tavern and a stone wizard tower at dusk" width="249" height="298" loading="lazy">
+            <img src="assets/magetender/keyart.png" alt="MageTender's title screen: the logo over a timber-framed tavern and a stone wizard tower at dusk" width="249" height="298" loading="lazy">
           </div>
         </div>
       </div>
@@ -273,7 +285,7 @@
       <canvas class="pedestal-canvas" aria-hidden="true"></canvas>
     </div>
 
-    <p class="category-intro">Three self-directed interface projects, each built around one interaction problem. None has been tested with real users yet, and the two boards use invented data.</p>
+    <p class="category-intro">Two self-directed interface projects, each built around one interaction problem. None has been tested with real users yet, and the two boards use invented data.</p>
 
     <div class="project-list">
       <article class="project-row">
@@ -298,29 +310,6 @@
             <a class="project-link hover-frame" href="elaborate-backgrounds.html">View the project</a>
             <a class="project-link hover-frame" href="https://ederyc.github.io/Elaborate-Backgrounds/">Try the live demo</a>
             <a class="project-link hover-frame" href="https://github.com/ederyc/Elaborate-Backgrounds">View the code on GitHub</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="project-row">
-        <div class="slab" data-slab data-name="Steadyhand" data-webm="assets/slabs/steadyhand.webm" data-mp4="assets/slabs/steadyhand.mp4" style="--slab-glow: var(--green)">
-          <a class="slab-screen" href="steadyhand.html" aria-label="View Steadyhand project page">
-            <video poster="assets/slabs/steadyhand-poster.webp" width="960" height="600" muted loop playsinline preload="none" aria-hidden="true"></video>            <span class="slab-label" aria-hidden="true">View the project</span>
-          </a>
-          <button class="slab-toggle" type="button" data-playing="false" hidden>
-            <svg class="hero-icon hero-icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.5v13M15.5 5.5v13"/></svg>
-            <svg class="hero-icon hero-icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5l11 6.5-11 6.5z"/></svg>
-            <span class="visually-hidden">Play the Steadyhand preview</span>
-          </button>
-        </div>
-        <div class="project-copy">
-          <h3>Steadyhand</h3>
-          <p class="project-meta">HTML / CSS / JavaScript / 2026</p>
-          <p>A shift handoff board for a made-up hospital unit. The question I built it around: how do you keep a dense list calm and readable for someone busy, tired and short on time? Live filters, a density toggle, a detail drawer, full keyboard use and a night mode.</p>
-          <div class="project-links">
-            <a class="project-link hover-frame" href="steadyhand.html">View the project</a>
-            <a class="project-link hover-frame" href="https://ederyc.github.io/Shift-Handoff-Demo/">Try the live demo</a>
-            <a class="project-link hover-frame" href="https://github.com/ederyc/Shift-Handoff-Demo">View the code on GitHub</a>
           </div>
         </div>
       </article>
@@ -366,7 +355,7 @@
     <div class="project-list">
       <!~~ STUB: Lil Music Guy. Still needs a preview clip (assets/slabs/lil-music-guy.webm/.mp4
            + poster), a case-study page (lil-music-guy.html), and a share card. When the clip
-           exists, add data-slab and data-webm/data-mp4 like the Steadyhand slab, and swap the
+           exists, add data-slab and data-webm/data-mp4 like the Haul Board slab, and swap the
            placeholder for the <video>. ~~>
       <article class="project-row">
         <div class="slab" style="--slab-glow: var(--green)">
@@ -425,6 +414,7 @@
 <script src="js/voxel.js" defer></script>
 <script src="js/magetender.js" defer></script>
 <script src="js/shelf.js" defer></script>
+<script src="js/hero-fx.js" defer></script>
 <script src="js/app.js"></script>
 </body>
 </html>

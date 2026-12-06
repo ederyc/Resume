@@ -389,8 +389,8 @@
     const r = p.canvas.getBoundingClientRect(), pr = p.plinth.getBoundingClientRect();
     p.w = r.width; p.h = r.height;
     p.scene.resize(r.width, r.height);
-    // the plinth's top face, where the object stands
-    p.topY = pr.top - r.top + 9;
+    // the middle of the stand's oval top face (centered on the plinth's top edge), where the object stands
+    p.topY = pr.top - r.top + 2;
     // one pixel size for every object, the same proportions as on the shelf
     p.px = Math.min((r.width * 0.62) / WIDEST, (p.topY * 0.82) / SPAN);
     const o = OBJECTS[p.name];

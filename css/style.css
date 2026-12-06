@@ -784,35 +784,51 @@ main > .category:focus { outline: none; }
   pointer-events: none;
 }
 
-/* A short block of the shelf's wood, seen a little from above like the plank. */
+/* A round display stand in the shelf's wood, seen a little from above: the element is the
+   curved front of a short cylinder, and ::before is its oval top face. */
 .pedestal-plinth {
-  --top: 11px;
+  --face: 26px; /* height of the oval top face */
   position: absolute;
-  left: 13%;
-  right: 13%;
-  bottom: 9%;
-  height: 25%;
-  border-radius: 5px 5px 4px 4px;
+  left: 15%;
+  right: 15%;
+  bottom: 10%;
+  height: 20%;
+  border-radius: 0 0 50% 50% / 0 0 calc(var(--face) / 2) calc(var(--face) / 2);
   background:
-    linear-gradient(180deg, #C9925C 0, #D9A570 calc(var(--top) - 2px), #F0C894 calc(var(--top) - 1px), #E2AE78 var(--top), rgba(0, 0, 0, 0) var(--top)),
-    linear-gradient(180deg, rgba(0, 0, 0, 0) calc(var(--top) + 5px), rgba(90, 52, 24, 0.16) calc(var(--top) + 6px), rgba(0, 0, 0, 0) calc(var(--top) + 8px), rgba(0, 0, 0, 0) calc(var(--top) + 14px), rgba(255, 220, 170, 0.12) calc(var(--top) + 15px), rgba(0, 0, 0, 0) calc(var(--top) + 17px)),
-    repeating-linear-gradient(92deg, rgba(90, 52, 24, 0) 0 22px, rgba(90, 52, 24, 0.07) 22px 48px, rgba(90, 52, 24, 0) 48px 80px),
-    linear-gradient(180deg, #B97E46 var(--top), #A86D3A 60%, #8E5A2F 100%);
+    /* a band of grain near the top and a darker foot, curving with the front */
+    linear-gradient(180deg, rgba(0, 0, 0, 0) 30%, rgba(90, 52, 24, 0.14) 31%, rgba(0, 0, 0, 0) 36%, rgba(0, 0, 0, 0) 62%, rgba(255, 220, 170, 0.1) 63%, rgba(0, 0, 0, 0) 67%),
+    /* the light comes from the upper left, so the front is brightest left of center */
+    linear-gradient(90deg, #7E4F28 0%, #A86D3A 14%, #C08750 34%, #B57A44 56%, #96602F 82%, #7A4C26 100%);
   box-shadow:
-    inset 5px 0 0 -2px rgba(80, 46, 20, 0.45),
-    inset -5px 0 0 -2px rgba(80, 46, 20, 0.45),
-    inset 0 -2px 0 rgba(60, 34, 14, 0.35),
-    0 22px 22px -18px rgba(70, 40, 18, 0.55),
-    0 4px 6px -2px rgba(70, 40, 18, 0.25);
+    inset 0 -3px 0 rgba(60, 34, 14, 0.35),
+    0 20px 22px -16px rgba(70, 40, 18, 0.55),
+    0 5px 8px -3px rgba(70, 40, 18, 0.25);
+}
+
+.pedestal-plinth::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--face) / -2);
+  height: var(--face);
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse 70% 60% at 38% 40%, rgba(255, 228, 186, 0.45), rgba(255, 228, 186, 0) 70%),
+    radial-gradient(ellipse at 50% 50%, #E2AE78 0%, #D9A570 55%, #C9925C 100%);
+  box-shadow:
+    inset 0 -2px 0 #F0C894,           /* the bright lip where the top turns into the front */
+    inset 0 2px 3px rgba(120, 72, 34, 0.25);
 }
 
 /* where the object touches the top face; js/shelf.js sets the width */
 .pedestal-shadow {
   position: absolute;
+  z-index: 1;
   left: 50%;
-  top: calc(var(--top) - 8px);
+  top: -6px;
   width: 60%;
-  height: 8px;
+  height: 10px;
   border-radius: 50%;
   background: radial-gradient(closest-side, rgba(70, 38, 14, 0.5), rgba(70, 38, 14, 0));
   transform: translateX(-50%);
@@ -823,7 +839,7 @@ main > .category:focus { outline: none; }
   position: absolute;
   left: 28%;
   right: 28%;
-  bottom: calc(9% + 25% - 6px);
+  bottom: calc(10% + 20% - 4px);
   height: 40%;
   display: flex;
   align-items: flex-end;
@@ -850,13 +866,13 @@ main > .category:focus { outline: none; }
 .pedestal.is-live .pedestal-still { visibility: hidden; }
 
 /* a puff of dust off the top face when a thrown object lands */
-.pedestal.is-caught .pedestal-plinth::before {
+.pedestal.is-caught::after {
   content: '';
   position: absolute;
-  left: 8%;
-  right: 8%;
-  top: calc(var(--top) - 14px);
-  height: 18px;
+  left: 12%;
+  right: 12%;
+  bottom: calc(10% + 20% - 16px);
+  height: 32px;
   border-radius: 50%;
   border: 2px solid color-mix(in srgb, var(--gold) 70%, transparent);
   pointer-events: none;
@@ -1622,6 +1638,177 @@ main > .category:focus { outline: none; }
   color: var(--ink-faint);
 }
 
+/* ---------- Hero and bio effects (js/hero-fx.js) ---------- */
+
+/* Pencil: a graphite gray, roughened by the SVG filter #pencil-rough the script adds. */
+.pencil-stroke {
+  fill: none;
+  stroke: #3A3340;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.85;
+  filter: url(#pencil-rough);
+}
+
+/* the strokes draw themselves: the script sets each one's length as --len */
+.is-drawing .pencil-stroke {
+  stroke-dasharray: var(--len, 400);
+  stroke-dashoffset: var(--len, 400);
+  animation: pencil-draw var(--dur, 700ms) cubic-bezier(0.45, 0, 0.3, 1) var(--delay, 0ms) forwards;
+}
+
+@keyframes pencil-draw { to { stroke-dashoffset: 0; } }
+
+/* The headline's letters, split by the script so each can soften and wobble near the cursor
+   (Fraunces' SOFT and WONK axes). Words stay unbreakable. */
+.hero-title .word { display: inline-block; white-space: nowrap; }
+.hero-title .ch {
+  display: inline-block;
+  font-variation-settings: 'SOFT' var(--soft, 0), 'WONK' var(--wonk, 0);
+  transform: translateY(var(--lift, 0)) rotate(var(--tilt, 0deg));
+  transition: transform 260ms var(--ease-out), font-variation-settings 260ms var(--ease-out);
+}
+.hero-title.is-wobbling .ch { transition-duration: 90ms; }
+
+/* a pencil underline scribbled under the name */
+.hero-name { position: relative; display: inline-block; }
+.hero-underline {
+  position: absolute;
+  left: -3%;
+  width: 106%;
+  bottom: -0.16em;
+  height: 0.32em;
+  overflow: visible;
+  pointer-events: none;
+}
+.hero-underline .pencil-stroke { stroke-width: 3.4; }
+
+/* the highlighter swipe behind the key phrase */
+.hero-hl {
+  color: inherit;
+  background: linear-gradient(100deg, rgba(240, 192, 90, 0) 0, rgba(240, 192, 90, 0.55) 1.5%, rgba(240, 192, 90, 0.5) 97%, rgba(240, 192, 90, 0) 100%) no-repeat 0 62% / 0% 58%;
+  border-radius: 0.2em 0.35em 0.25em 0.4em;
+  padding: 0 0.1em;
+  margin: 0 -0.1em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.hero-hl.is-on { animation: hl-swipe 650ms cubic-bezier(0.5, 0, 0.2, 1) forwards; }
+@keyframes hl-swipe { to { background-size: 100% 58%; } }
+
+/* The note on the wall, pointing at the laptop. Only in the wall layout, where the script
+   can pin it to the scene; hidden otherwise. */
+.hero-note {
+  position: absolute;
+  z-index: 1;
+  display: none;
+  align-items: flex-end;
+  gap: 2px;
+  pointer-events: none;
+  color: #3A3340;
+}
+.hero-note.is-placed { display: flex; }
+.hero-note-text {
+  font-family: 'Caveat', cursive;
+  font-weight: 600;
+  font-size: clamp(22px, 1.9vw, 30px);
+  line-height: 1;
+  rotate: -6deg;
+  opacity: 0;
+}
+.hero-note.is-drawing .hero-note-text { animation: note-write 400ms ease-out forwards; }
+@keyframes note-write { from { opacity: 0; clip-path: inset(0 100% 0 0); } to { opacity: 0.9; clip-path: inset(0 0 0 0); } }
+.hero-note-arrow { width: clamp(70px, 7vw, 120px); height: auto; overflow: visible; margin-bottom: 0.6em; }
+
+/* The bio on an index card taped to the page: ruled lines, a red line at the top, a slight tilt. */
+.bio-card {
+  --rule: 30px;
+  position: relative;
+  max-width: calc(var(--measure) + 96px);
+  margin: calc(var(--space-6) + 8px) auto 0; /* room above for the kid's run, clear of the scene caption */
+  padding: calc(var(--rule) * 1.4) clamp(24px, 4vw, 48px) calc(var(--rule) * 1.1);
+  rotate: -0.8deg;
+  background:
+    linear-gradient(180deg, transparent calc(var(--rule) * 1.4 - 8px), rgba(196, 92, 92, 0.45) calc(var(--rule) * 1.4 - 8px), rgba(196, 92, 92, 0.45) calc(var(--rule) * 1.4 - 6.5px), transparent calc(var(--rule) * 1.4 - 6.5px)) no-repeat,
+    repeating-linear-gradient(180deg, transparent 0 calc(var(--rule) - 1px), rgba(111, 143, 176, 0.22) calc(var(--rule) - 1px) var(--rule)) 0 calc(var(--rule) * 1.4 + 7px) / 100% calc(100% - var(--rule) * 2.4) no-repeat,
+    #FFFDF7;
+  border-radius: 3px;
+  box-shadow:
+    0 1px 1px rgba(60, 40, 20, 0.08),
+    0 8px 16px -6px rgba(60, 40, 20, 0.18),
+    0 22px 40px -22px rgba(60, 40, 20, 0.3);
+}
+
+.bio-card .intro-bio {
+  position: relative;
+  max-width: none;
+  line-height: var(--rule);
+  font-size: 17px;
+  color: var(--ink-soft);
+}
+
+/* washi tape at the top corners: see-through paper with a printed stripe */
+.bio-tape {
+  position: absolute;
+  top: -13px;
+  width: 104px;
+  height: 28px;
+  background:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.25) 0 6px, rgba(255, 255, 255, 0) 6px 12px),
+    rgba(217, 164, 65, 0.42);
+  box-shadow: 0 1px 2px rgba(60, 40, 20, 0.12);
+  -webkit-mask: linear-gradient(90deg, transparent 0, #000 3px, #000 calc(100% - 3px), transparent 100%);
+  mask: linear-gradient(90deg, transparent 0, #000 3px, #000 calc(100% - 3px), transparent 100%);
+}
+.bio-tape-left { left: -18px; rotate: -32deg; }
+.bio-tape-right { right: -18px; rotate: 28deg; background-color: rgba(165, 106, 130, 0.38); }
+
+/* the kid from the sketchbook, doodled in the card's corner */
+.bio-doodle {
+  position: absolute;
+  right: clamp(-46px, -3vw, -12px);
+  bottom: -30px;
+  width: 92px;
+  height: 92px;
+  color: rgba(58, 51, 64, 0.62);
+  rotate: 9deg;
+  pointer-events: none;
+}
+
+/* the hand-drawn marks around key phrases (drawn by the script, one svg per line of text) */
+.mark-ink {
+  position: absolute;
+  overflow: visible;
+  pointer-events: none;
+}
+.mark-ink .pencil-stroke { stroke: #B5462F; stroke-width: 2.2; opacity: 0.8; }
+
+/* the pixel kid from the laptop screen, who runs across the top of the card */
+.pixel-kid {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  top: 0;
+  width: 40px;
+  height: 48px;
+  image-rendering: pixelated;
+  pointer-events: none;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-hl.is-on { animation: none; background-size: 100% 58%; }
+  .hero-note-text { opacity: 0.9; }
+}
+
+@media (max-width: 640px) {
+  .bio-card { --rule: 28px; rotate: -0.5deg; }
+  .bio-card .intro-bio { font-size: 16px; }
+  .bio-doodle { width: 64px; height: 64px; right: -6px; bottom: -26px; }
+  .bio-tape { width: 80px; height: 24px; }
+}
+
 /* ---------- Responsive ---------- */
 
 @media (max-width: 860px) {
@@ -1640,7 +1827,10 @@ main > .category:focus { outline: none; }
   .nav-long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .hero-content { padding-top: var(--space-4); }
   .hero-title { font-size: clamp(42px, 12vw, 58px); }
+  .hero-eyebrow { font-size: 12px; letter-spacing: 0.04em; white-space: nowrap; }
   .hero-lede { font-size: 17px; }
+  /* phones: the scene behind the text is busy, so the lede keeps only its first sentence */
+  .hero-lede-more { display: none; }
   .hero-credit { font-size: 12px; }
 }
 
