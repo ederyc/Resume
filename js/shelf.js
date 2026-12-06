@@ -8,9 +8,13 @@
    shelf casts a soft shadow on the plank (spans in .shelf-plank).
 
    The paper tag under each object is the real link. Clicking an object or its tag
-   tosses the object off the shelf; the page scrolls with it, and it lands in its
-   section's icon ring. The flight is drawn on a fixed canvas over the page, created
+   tosses the object off the shelf; the page scrolls with it, and it lands on its
+   section's pedestal. The flight is drawn on a fixed canvas over the page, created
    the first time it's needed.
+
+   Each section header has the same object standing on a small wooden plinth
+   ([data-pedestal]). It sways, turns a little as the page scrolls, and hops and spins
+   when clicked. When a thrown object arrives it takes the pedestal object's place.
 
    With reduced motion the objects are drawn once, still, and the links jump as normal.
    Without WebGL the small icons in the markup stay. */
@@ -366,6 +370,92 @@
     }
   }
 
+  // ---------- the section pedestals ----------
+
+  const pedestals = [...document.querySelectorAll('[data-pedestal]')].map((el, n) => {
+    const c = el.querySelector('.pedestal-canvas');
+    const sc = OBJECTS[el.dataset.pedestal] && c && makeScene(c);
+    if (!sc) return null;
+    el.classList.add('is-live');
+    return {
+      el, name: el.dataset.pedestal, canvas: c, scene: sc, ph: n * 1.9 + 0.7,
+      plinth: el.querySelector('.pedestal-plinth'), shadow: el.querySelector('.pedestal-shadow'),
+      w: 1, h: 1, px: 4, topY: 0, visible: false, away: false,
+      hop: 0, hopV: 0, spin: 0, spinV: 0, spinTo: 0, scale: 1, scaleV: 0, tilt: 0,
+    };
+  }).filter(Boolean);
+
+  function layoutPedestal(p) {
+    const r = p.canvas.getBoundingClientRect(), pr = p.plinth.getBoundingClientRect();
+    p.w = r.width; p.h = r.height;
+    p.scene.resize(r.width, r.height);
+    // the plinth's top face, where the object stands
+    p.topY = pr.top - r.top + 9;
+    // one pixel size for every object, the same proportions as on the shelf
+    p.px = Math.min((r.width * 0.62) / WIDEST, (p.topY * 0.82) / SPAN);
+    const o = OBJECTS[p.name];
+    p.shadow.style.width = `${(o.sprite.w * p.px * o.foot).toFixed(1)}px`;
+  }
+
+  // the object's resting pose on its plinth, in the pedestal canvas's own pixels
+  function pedestalPose(p, t) {
+    const still = reduceMotion ? 0 : 1;
+    const lift = p.hop;
+    return {
+      name: p.name,
+      x: p.w / 2,
+      y: p.topY + 2 - (OBJECTS[p.name].sprite.h * p.px * p.scale) / 2 - lift,
+      px: p.px * p.scale, z: 0,
+      rx: 0.16,
+      ry: -0.28 + Math.sin(t * 0.5 + p.ph) * 0.22 * still + p.tilt + p.spin,
+      rz: Math.sin(t * 0.7 + p.ph * 1.3) * 0.04 * still,
+      lift,
+    };
+  }
+
+  function stepPedestal(p, dt, t) {
+    // scrolling turns it a little on the plinth, as if it were watching the page go by
+    const r = p.el.getBoundingClientRect();
+    const fromMiddle = (r.top + r.height / 2 - window.innerHeight / 2) / window.innerHeight;
+    p.tilt += (clamp(fromMiddle, -1, 1) * 0.5 * (reduceMotion ? 0 : 1) - p.tilt) * Math.min(1, dt * 5);
+    p.hopV += (-p.hop * 180 - p.hopV * 13) * dt;
+    p.hop += p.hopV * dt;
+    if (p.hop < 0) { p.hop = 0; p.hopV = Math.abs(p.hopV) * 0.35; } // a small bounce off the top face
+    p.spinV += (p.spinTo - p.spin) * 70 * dt - p.spinV * 11 * dt;
+    p.spin += p.spinV * dt;
+    p.scaleV += (1 - p.scale) * 240 * dt - p.scaleV * 13 * dt;
+    p.scale += p.scaleV * dt;
+    const pose = pedestalPose(p, t);
+    p.scene.draw(p.away ? [] : [pose]);
+    const k = clamp(pose.lift / (p.px * 6), 0, 1);
+    p.shadow.style.opacity = p.away ? '0' : (1 - k * 0.6).toFixed(3);
+    p.shadow.style.transform = `translateX(-50%) scale(${(1 - k * 0.35).toFixed(3)})`;
+  }
+
+  for (const p of pedestals) {
+    const poke = () => {
+      if (reduceMotion || p.away) return;
+      p.hopV = Math.max(p.hopV, 0) + p.px * 34;
+      p.spinTo += Math.PI * 2 * (Math.random() < 0.5 ? -1 : 1);
+      wake();
+    };
+    p.el.addEventListener('click', poke);
+    if (finePointer) p.el.addEventListener('pointerenter', () => { if (!p.away && p.hop < p.px) { p.hopV += p.px * 14; wake(); } });
+    new IntersectionObserver(([entry]) => {
+      p.visible = entry.isIntersecting;
+      layoutPedestal(p);
+      if (reduceMotion) stepPedestal(p, 0, 0); else wake();
+    }, { rootMargin: '80px 0px' }).observe(p.el);
+    new ResizeObserver(() => { layoutPedestal(p); if (reduceMotion || !raf) stepPedestal(p, 0, performance.now() / 1000); }).observe(p.el);
+  }
+
+  // where a thrown object should end up: the pedestal object's pose, in viewport pixels
+  function pedestalTarget(p) {
+    const r = p.canvas.getBoundingClientRect();
+    const pose = pedestalPose(p, performance.now() / 1000);
+    return { x: r.left + pose.x, y: r.top + pose.y, px: p.px, rx: pose.rx, ry: pose.ry, rz: pose.rz };
+  }
+
   // ---------- the flight ----------
   // The object travels in page coordinates from the shelf to the icon ring while the page
   // scrolls on the same easing, so it seems to fall with the camera following it. Any
@@ -391,7 +481,7 @@
   function launch(it, section) {
     const ov = getOverlay();
     if (!ov) { section.scrollIntoView(); return; }
-    const icon = section.querySelector('.category-icon') || section;
+    const ped = pedestals.find((p) => section.contains(p.el)) || null;
     cr = canvas.getBoundingClientRect();
     const p = pose(it, performance.now() / 1000);
     const wrapAngle = (a) => a - Math.PI * 2 * Math.round(a / (Math.PI * 2)); // drop the hover spins already done
@@ -400,13 +490,13 @@
     const s1 = clamp(section.getBoundingClientRect().top + s0 - scrollPad, 0, document.documentElement.scrollHeight - window.innerHeight);
     const dist = Math.abs(s1 - s0);
     flight = {
-      it, section, icon, k: 0, s0, s1, ownScroll: true,
+      it, section, ped, k: 0, s0, s1, ownScroll: true,
       dur: clamp(0.75 + dist / 3400, 0.95, 1.7),
       from: { x: cr.left + p.x, y: cr.top + p.y + s0, px: p.px, ry: wrapAngle(p.ry), rx: p.rx, rz: p.rz },
       hop: clamp(90 + dist * 0.04, 110, 200),
       turn: Math.PI * 2 * (it.cx < cr.width / 2 ? 1 : -1),
     };
-    icon.dispatchEvent(new CustomEvent('bubble:incoming'));
+    if (ped) ped.away = true; // the thrown one takes its place
     it.away = true;
     it.target = 0;
     for (const o of everything) if (o !== it) o.wobV += (Math.random() < 0.5 ? -1 : 1) * (1.2 + Math.random() * 1.2);
@@ -425,10 +515,15 @@
     f.k = Math.min(1, f.k + dt / f.dur);
     const e = easeInOut(f.k);
     if (f.ownScroll) window.scrollTo({ top: f.s0 + (f.s1 - f.s0) * e, behavior: 'instant' });
-    const r = f.icon.getBoundingClientRect(), sy = window.scrollY;
-    const to = { x: r.left + r.width / 2, y: r.top + r.height / 2 + sy };
-    const size = OBJECTS[f.it.name].sprite;
-    const toPx = (r.width * 0.5) / Math.max(size.w, size.h);
+    const sy = window.scrollY;
+    let tgt;
+    if (f.ped) tgt = pedestalTarget(f.ped);
+    else {
+      const r = f.section.getBoundingClientRect(), size = OBJECTS[f.it.name].sprite;
+      tgt = { x: r.left + r.width / 2, y: r.top + 120, px: 90 / Math.max(size.w, size.h), rx: 0.16, ry: -0.28, rz: 0 };
+    }
+    const to = { x: tgt.x, y: tgt.y + sy };
+    const toPx = tgt.px;
     const hop = f.hop * Math.sin(Math.PI * f.k) * (1 - f.k * 0.35);
     const o = {
       name: f.it.name,
@@ -436,9 +531,10 @@
       y: f.from.y + (to.y - f.from.y) * e - sy - hop,
       px: f.from.px + (toPx - f.from.px) * e,
       z: Math.sin(Math.PI * f.k) * 2.5, // comes toward the viewer mid-flight
-      rx: f.from.rx * (1 - e) + Math.sin(Math.PI * f.k) * 0.5,
-      ry: f.from.ry * (1 - e) + f.turn * e,
-      rz: f.from.rz * (1 - e),
+      // ends in exactly the pedestal object's pose, so the hand-off doesn't jump
+      rx: f.from.rx * (1 - e) + tgt.rx * e + Math.sin(Math.PI * f.k) * 0.5,
+      ry: f.from.ry * (1 - e) + (f.turn + tgt.ry) * e,
+      rz: f.from.rz * (1 - e) + tgt.rz * e,
     };
     overlay.scene.draw([o]);
     if (f.k >= 1) land(f);
@@ -449,12 +545,15 @@
     overlay.scene.draw([]);
     overlay.canvas.classList.remove('is-on');
     document.documentElement.classList.remove('is-shelf-flying');
-    // the bubble catches it: the icon pops in and the shell squashes (js/app.js)
-    f.icon.dispatchEvent(new CustomEvent('bubble:catch'));
-    const wrap = f.icon.closest('.category-icon-wrap') || f.icon;
-    wrap.classList.remove('is-caught');
-    void wrap.offsetWidth;
-    wrap.classList.add('is-caught');
+    // it lands on the plinth: a little squash and a puff of dust
+    if (f.ped) {
+      const p = f.ped;
+      p.away = false;
+      p.scale = 0.86; p.scaleV = 3;
+      p.el.classList.remove('is-caught');
+      void p.el.offsetWidth;
+      p.el.classList.add('is-caught');
+    }
     // the link's job: the address and keyboard focus move to the section
     if (location.hash !== f.it.el.hash) history.pushState(null, '', f.it.el.hash);
     if (!f.section.hasAttribute('tabindex')) f.section.setAttribute('tabindex', '-1');
@@ -472,7 +571,9 @@
     raf = 0;
     if (flight) stepFlight(dt);
     if (visible) stepShelf(dt, now / 1000);
-    if (flight || visible) raf = requestAnimationFrame(frame);
+    let peds = false;
+    for (const p of pedestals) if (p.visible) { stepPedestal(p, dt, now / 1000); peds = true; }
+    if (flight || visible || peds) raf = requestAnimationFrame(frame);
   }
   function wake() {
     if (raf || reduceMotion || document.hidden) return;

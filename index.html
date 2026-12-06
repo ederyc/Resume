@@ -125,7 +125,9 @@
     <a class="site-header-link" href="#about"><span class="hover-frame">About</span></a>
     <a class="site-header-link" href="#game-design"><span class="hover-frame">Game<span class="nav-long"> Design</span></span></a>
     <a class="site-header-link" href="#ux-ui"><span class="hover-frame">UX/UI</span></a>
-    <a class="site-header-link" href="#graphic-design"><span class="hover-frame">Graphic<span class="nav-long"> Design</span></span></a>
+    <!-- Hidden until Lil Music Guy has its preview clip and page:
+    <a class="site-header-link" href="#creative-coding"><span class="hover-frame"><span class="nav-long">Creative </span>Coding</span></a>
+    -->
     <a class="site-header-link" href="assets/resume.pdf"><span class="hover-frame">Resume</span></a>
   </nav>
 </header>
@@ -149,16 +151,13 @@
       </script>
 
       <div class="hero-content">
-        <h1 class="intro-headline">
-          <span class="intro-greeting intro-anim" style="animation-delay: 0ms;">Hey!</span>
-          <!-- The portrait is off for now. To bring it back, uncomment this; the CSS still has its layout.
-          <span class="intro-photo-wrap intro-anim" style="animation-delay: 100ms;">
-            <img class="intro-photo" src="assets/images/profile-500.webp" alt="Portrait of Eder Yepez Cuevas" width="500" height="751">
-          </span>
-          -->
-          <span class="intro-greeting intro-anim" style="animation-delay: 200ms;">I&rsquo;m Eder</span>
-        </h1>
-        <p class="hero-role intro-anim" style="animation-delay: 300ms;">Game developer and designer in Lodi, California</p>
+        <p class="hero-eyebrow intro-anim" style="animation-delay: 0ms;">Game developer &middot; Lodi, California</p>
+        <h1 class="hero-title intro-anim" style="animation-delay: 90ms;">Hey, I&rsquo;m Eder.</h1>
+        <p class="hero-lede intro-anim" style="animation-delay: 200ms;">I design and build games and the tools around them, then test them until they hold up. My latest, <a href="magetender.html">MageTender</a>, is out now on Steam.</p>
+        <div class="hero-actions intro-anim" style="animation-delay: 300ms;">
+          <a class="hero-btn hero-btn-primary" href="#game-design">See my work</a>
+          <a class="hero-btn hero-btn-quiet" href="assets/resume.pdf">Resume</a>
+        </div>
       </div>
 
       <div class="hero-foot">
@@ -172,7 +171,7 @@
 
     <div class="intro-hero" id="about">
       <p class="hero-credit">Scene: Desk by the Window, from my project Elaborate Backgrounds</p>
-      <p class="intro-bio intro-anim" style="animation-delay: 320ms;">I'm Eder, a game developer and designer based in Lodi, California, with a background in full-stack engineering, UX design, and game systems. I start every project by asking who's going to use it and what they actually need, then work backward from there, through wireframes, prototypes, and repeated rounds of testing.</p>
+      <p class="intro-bio intro-anim" style="animation-delay: 320ms;">I studied computer game design at UC Santa Cruz and graduated in 2026. With a five-person team I shipped MageTender on Steam, where I built the combat system and the accessibility features and sat through a lot of playtests. The habit I took from it: watch people use the thing, find where it breaks, fix it, and check again. Below are the games and tools I&rsquo;ve made, and most of them you can try in your browser.</p>
 
       <!-- The sections shelf: each tag is the link; the 3D objects standing on the plank are
            drawn by js/shelf.js (the small icons are what shows without WebGL). -->
@@ -190,12 +189,14 @@
               <span class="shelf-tag"><span class="shelf-tag-paper">UX/UI</span></span>
             </a>
           </li>
+          <!-- Creative Coding, hidden for now (see the section below)
           <li>
-            <a class="shelf-item" href="#graphic-design" data-object="laptop">
+            <a class="shelf-item" href="#creative-coding" data-object="laptop">
               <span class="shelf-spot"><svg class="shelf-still icon-pixel" aria-hidden="true"><use href="#icon-laptop"></use></svg></span>
-              <span class="shelf-tag"><span class="shelf-tag-paper">Graphic Design</span></span>
+              <span class="shelf-tag"><span class="shelf-tag-paper">Creative Coding</span></span>
             </a>
           </li>
+          -->
         </ul>
         <div class="shelf-plank" aria-hidden="true"></div>
         <canvas class="shelf-canvas" aria-hidden="true"></canvas>
@@ -206,12 +207,12 @@
   <section class="category" id="game-design">
     <h2 class="category-title">Game Design</h2>
 
-    <div class="category-icon-wrap">
-      <div class="category-icon bubble" data-bubble>
-        <span class="bubble-back" aria-hidden="true"></span>
-        <span class="bubble-icon"><svg class="icon-pixel" aria-hidden="true"><use href="#icon-controller"></use></svg></span>
-        <span class="bubble-shell" aria-hidden="true"></span>
-      </div>
+    <!-- The section's object on a wooden plinth, drawn in 3D by js/shelf.js (the same model
+         as on the shelf; a thrown one lands here). The flat icon shows without WebGL. -->
+    <div class="pedestal" data-pedestal="controller">
+      <span class="pedestal-plinth" aria-hidden="true"><span class="pedestal-shadow"></span></span>
+      <span class="pedestal-still" aria-hidden="true"><svg class="icon-pixel"><use href="#icon-controller"></use></svg></span>
+      <canvas class="pedestal-canvas" aria-hidden="true"></canvas>
     </div>
 
     <p class="category-intro"></p>
@@ -264,12 +265,12 @@
   <section class="category" id="ux-ui">
     <h2 class="category-title">UX/UI</h2>
 
-    <div class="category-icon-wrap">
-      <div class="category-icon bubble" data-bubble>
-        <span class="bubble-back" aria-hidden="true"></span>
-        <span class="bubble-icon"><svg aria-hidden="true"><use href="#icon-uxui"></use></svg></span>
-        <span class="bubble-shell" aria-hidden="true"></span>
-      </div>
+    <!-- The section's object on a wooden plinth, drawn in 3D by js/shelf.js (the same model
+         as on the shelf; a thrown one lands here). The flat icon shows without WebGL. -->
+    <div class="pedestal" data-pedestal="cursor">
+      <span class="pedestal-plinth" aria-hidden="true"><span class="pedestal-shadow"></span></span>
+      <span class="pedestal-still" aria-hidden="true"><svg><use href="#icon-uxui"></use></svg></span>
+      <canvas class="pedestal-canvas" aria-hidden="true"></canvas>
     </div>
 
     <p class="category-intro">Three self-directed interface projects, each built around one interaction problem. None has been tested with real users yet, and the two boards use invented data.</p>
@@ -292,7 +293,7 @@
         <div class="project-copy">
           <h3>Elaborate Backgrounds</h3>
           <p class="project-meta">HTML / CSS / JavaScript / WebGL2 / 2026</p>
-          <p>A browser editor for making your own looping stop-motion wallpapers. It grew out of a study recreating a stop-motion backdrop seen on a podcast set. The interface problem: a scene can have dozens of layers at different depths, so how do you keep track of what sits in front of what? Layers are numbered and color-coded by depth, and a depth view shows the whole stack at a glance. Pieces come from a built-in store or are drawn and cut by hand, and a finished loop exports as a still, a video or a live wallpaper. There are no photos and no image-generation models; every picture is drawn by code.</p>
+          <p>A browser editor for making your own looping stop-motion wallpapers. The interface problem: a scene can have dozens of layers, so how do you keep track of what&rsquo;s in front of what? Layers are numbered and colored by depth, and a depth view shows the whole stack at once. Every picture is drawn by code.</p>
           <div class="project-links">
             <a class="project-link hover-frame" href="elaborate-backgrounds.html">View the project</a>
             <a class="project-link hover-frame" href="https://ederyc.github.io/Elaborate-Backgrounds/">Try the live demo</a>
@@ -315,7 +316,7 @@
         <div class="project-copy">
           <h3>Steadyhand</h3>
           <p class="project-meta">HTML / CSS / JavaScript / 2026</p>
-          <p>A shift handoff board for a made-up hospital unit, built to work through one UI problem: how do you keep a dense list calm and readable for someone who&rsquo;s busy, tired and under time pressure? It has live filters, a density toggle, a patient detail drawer, full keyboard use and a night mode.</p>
+          <p>A shift handoff board for a made-up hospital unit. The question I built it around: how do you keep a dense list calm and readable for someone busy, tired and short on time? Live filters, a density toggle, a detail drawer, full keyboard use and a night mode.</p>
           <div class="project-links">
             <a class="project-link hover-frame" href="steadyhand.html">View the project</a>
             <a class="project-link hover-frame" href="https://ederyc.github.io/Shift-Handoff-Demo/">Try the live demo</a>
@@ -339,7 +340,7 @@
         <div class="project-copy">
           <h3>Haul Board</h3>
           <p class="project-meta">HTML / CSS / JavaScript / 2026</p>
-          <p>A one-day board for assigning harvest pickups to a small pool of drivers and trucks, built as an interaction design exercise. Conflicts show up during the drag, not after a save, and the board offers specific fixes, like swapping two hauls or moving one to the next open slot. Drag-and-drop has a full keyboard alternative that runs the same conflict checks, and conflicts never rely on color alone.</p>
+          <p>A one-day board for assigning harvest pickups to drivers and trucks. Conflicts show up while you&rsquo;re still dragging, not after you save, and the board suggests a specific fix, like swapping two hauls. Everything works from the keyboard too, and conflicts never rely on color alone.</p>
           <div class="project-links">
             <a class="project-link hover-frame" href="haul-board.html">View the project</a>
             <a class="project-link hover-frame" href="https://github.com/ederyc/Dispatch-Board">View the code on GitHub</a>
@@ -349,130 +350,49 @@
     </div>
   </section>
 
-  <section class="category" id="graphic-design">
-    <h2 class="category-title">Graphic Design</h2>
+  <!-- Creative Coding is hidden until Lil Music Guy has its preview clip and case-study page.
+       Its inner comment is written <!~~ ~~> so this stays one comment; change it back when restoring.
+  <section class="category" id="creative-coding">
+    <h2 class="category-title">Creative Coding</h2>
 
-    <div class="category-icon-wrap">
-      <div class="category-icon bubble" data-bubble>
-        <span class="bubble-back" aria-hidden="true"></span>
-        <span class="bubble-icon"><svg class="icon-pixel" aria-hidden="true"><use href="#icon-laptop"></use></svg></span>
-        <span class="bubble-shell" aria-hidden="true"></span>
-      </div>
+    <div class="pedestal" data-pedestal="laptop">
+      <span class="pedestal-plinth" aria-hidden="true"><span class="pedestal-shadow"></span></span>
+      <span class="pedestal-still" aria-hidden="true"><svg class="icon-pixel"><use href="#icon-laptop"></use></svg></span>
+      <canvas class="pedestal-canvas" aria-hidden="true"></canvas>
     </div>
 
-    <p class="category-intro"></p>
+    <p class="category-intro">Things I build to see if they can be built: characters and tools that listen, react and move.</p>
 
-    <p class="category-empty">More coming soon.</p>
+    <div class="project-list">
+      <!~~ STUB: Lil Music Guy. Still needs a preview clip (assets/slabs/lil-music-guy.webm/.mp4
+           + poster), a case-study page (lil-music-guy.html), and a share card. When the clip
+           exists, add data-slab and data-webm/data-mp4 like the Steadyhand slab, and swap the
+           placeholder for the <video>. ~~>
+      <article class="project-row">
+        <div class="slab" style="--slab-glow: var(--green)">
+          <a class="slab-screen slab-screen--soon" href="https://github.com/ederyc/LilMusicGuy" aria-label="Lil Music Guy on GitHub">
+            <span class="slab-soon" aria-hidden="true">Preview coming soon</span>
+          </a>
+        </div>
+        <div class="project-copy">
+          <h3>Lil Music Guy</h3>
+          <p class="project-meta">TypeScript / three.js / Web Audio / Electron / 2026</p>
+          <p>A little 3D figurine who lives on your desktop and dances to whatever your computer is playing. He hears the audio himself, with no song lookups: he finds the beat, reads the vibe of the music (mellow, groovy, hype, headbang&hellip;) from its sound, and picks moves to match. Quiet songs get him lounging and bopping his head; a drop gets him straight up. He can also tell talking from music, and sits and watches a podcast instead of dancing to it. Everything he hears stays on your computer.</p>
+          <div class="project-links">
+            <a class="project-link hover-frame" href="https://github.com/ederyc/LilMusicGuy">View the code on GitHub</a>
+          </div>
+        </div>
+      </article>
+    </div>
   </section>
-
-  <section class="design-system" id="design-system">
-    <h2 class="ds-title">How this site is built</h2>
-    <p class="ds-lede">This page runs on a small set of CSS custom properties for color, type, spacing, and motion. Nothing below is a mockup, it's pulled straight from the tokens the rest of the site actually uses.</p>
-
-    <div class="ds-block">
-      <h3>Color</h3>
-      <ul class="ds-swatches">
-        <li class="ds-swatch">
-          <span class="ds-swatch-color" style="background: var(--bg);"></span>
-          <span class="ds-swatch-name">Background</span>
-          <span class="ds-swatch-var">--bg</span>
-        </li>
-        <li class="ds-swatch">
-          <span class="ds-swatch-color" style="background: var(--bg-raised);"></span>
-          <span class="ds-swatch-name">Raised surface</span>
-          <span class="ds-swatch-var">--bg-raised</span>
-        </li>
-        <li class="ds-swatch">
-          <span class="ds-swatch-color" style="background: var(--ink);"></span>
-          <span class="ds-swatch-name">Ink</span>
-          <span class="ds-swatch-var">--ink</span>
-        </li>
-        <li class="ds-swatch">
-          <span class="ds-swatch-color" style="background: var(--ink-soft);"></span>
-          <span class="ds-swatch-name">Ink, soft</span>
-          <span class="ds-swatch-var">--ink-soft</span>
-        </li>
-        <li class="ds-swatch">
-          <span class="ds-swatch-color" style="background: var(--ink-faint);"></span>
-          <span class="ds-swatch-name">Ink, faint</span>
-          <span class="ds-swatch-var">--ink-faint</span>
-        </li>
-        <li class="ds-swatch">
-          <span class="ds-swatch-color" style="background: var(--line);"></span>
-          <span class="ds-swatch-name">Line</span>
-          <span class="ds-swatch-var">--line</span>
-        </li>
-        <li class="ds-swatch">
-          <span class="ds-swatch-color" style="background: var(--line-strong);"></span>
-          <span class="ds-swatch-name">Line, strong</span>
-          <span class="ds-swatch-var">--line-strong</span>
-        </li>
-        <li class="ds-swatch">
-          <span class="ds-swatch-color" style="background: var(--green);"></span>
-          <span class="ds-swatch-name">Accent, green</span>
-          <span class="ds-swatch-var">--green</span>
-        </li>
-        <li class="ds-swatch">
-          <span class="ds-swatch-color" style="background: var(--gold);"></span>
-          <span class="ds-swatch-name">Accent, gold</span>
-          <span class="ds-swatch-var">--gold</span>
-        </li>
-        <li class="ds-swatch">
-          <span class="ds-swatch-color" style="background: var(--plum);"></span>
-          <span class="ds-swatch-name">Accent, plum</span>
-          <span class="ds-swatch-var">--plum</span>
-        </li>
-      </ul>
-    </div>
-
-    <div class="ds-block">
-      <h3>Type</h3>
-      <div class="ds-type-row">
-        <span class="ds-sample ds-sample-serif">Fraunces</span>
-        <span class="ds-type-meta">Headings &middot; serif &middot; 600</span>
-      </div>
-      <div class="ds-type-row">
-        <span class="ds-sample ds-sample-sans">IBM Plex Sans</span>
-        <span class="ds-type-meta">Body &middot; sans &middot; 400/500</span>
-      </div>
-      <div class="ds-type-row">
-        <span class="ds-sample ds-sample-mono">IBM Plex Mono</span>
-        <span class="ds-type-meta">Labels &amp; meta &middot; mono &middot; 400/500</span>
-      </div>
-    </div>
-
-    <div class="ds-block">
-      <h3>Spacing</h3>
-      <ul class="ds-spacing">
-        <li class="ds-spacing-row"><span class="ds-spacing-bar" style="width: var(--space-1);"></span><span class="ds-spacing-label">--space-1 &middot; 8px</span></li>
-        <li class="ds-spacing-row"><span class="ds-spacing-bar" style="width: var(--space-2);"></span><span class="ds-spacing-label">--space-2 &middot; 12px</span></li>
-        <li class="ds-spacing-row"><span class="ds-spacing-bar" style="width: var(--space-3);"></span><span class="ds-spacing-label">--space-3 &middot; 16px</span></li>
-        <li class="ds-spacing-row"><span class="ds-spacing-bar" style="width: var(--space-4);"></span><span class="ds-spacing-label">--space-4 &middot; 24px</span></li>
-        <li class="ds-spacing-row"><span class="ds-spacing-bar" style="width: var(--space-5);"></span><span class="ds-spacing-label">--space-5 &middot; 32px</span></li>
-        <li class="ds-spacing-row"><span class="ds-spacing-bar" style="width: var(--space-6);"></span><span class="ds-spacing-label">--space-6 &middot; 48px</span></li>
-        <li class="ds-spacing-row"><span class="ds-spacing-bar" style="width: var(--space-7);"></span><span class="ds-spacing-label">--space-7 &middot; 64px</span></li>
-        <li class="ds-spacing-row"><span class="ds-spacing-bar" style="width: var(--space-8);"></span><span class="ds-spacing-label">--space-8 &middot; 96px</span></li>
-      </ul>
-    </div>
-
-    <div class="ds-block">
-      <h3>Interactive states</h3>
-      <p class="ds-note-sm">Tab to the first button to see the focus ring, hover it to see the border shift. The second one is a real disabled button using the native <code>disabled</code> attribute, not just styled to look greyed out.</p>
-      <div class="ds-states">
-        <button type="button" class="ds-demo-btn">Primary action</button>
-        <button type="button" class="ds-demo-btn" disabled>Disabled</button>
-      </div>
-    </div>
-
-    <p class="ds-source">Full source on <a class="hover-frame" href="https://github.com/ederyc">GitHub</a>.</p>
-  </section>
+  -->
 
 </main>
 
 <footer class="site-footer" id="contact">
   <h2 class="section-label">Get in touch</h2>
   <p class="footer-lede">Let&rsquo;s chat.</p>
-  <p class="footer-text">I'm looking for roles in UX design, game development, or software engineering, wherever systems and people meet.</p>
+  <p class="footer-text">I&rsquo;m open to roles in game development, game reliability and QA, and UX. If you&rsquo;re hiring, I&rsquo;d love to hear from you.</p>
   <ul class="footer-links">
     <li><a href="assets/resume.pdf"><span class="hover-frame">Resume</span></a></li>
   </ul>

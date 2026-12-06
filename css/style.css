@@ -315,38 +315,99 @@ a:focus-visible .hover-frame::after {
   object-position: 50% 0%;
 }
 
+/* The hero text: a small eyebrow line, the name, one sentence, two links. Portrait
+   screens center it over the sky of the tall cut; the wall layout below moves it onto the
+   sunlit wall of the wide cut. */
 .hero-content {
   flex: 1;
   width: 100%;
-  max-width: 1280px;
+  max-width: 640px;
   margin: 0 auto;
   padding: var(--space-6) var(--pad-x) var(--space-4);
   text-align: center;
   color: var(--hero-ink);
-  /* Portrait screens: the headline crosses the tall cut's sky and green window frame,
-     where the frame alone gives under 3:1. A close cream halo keeps every letter's edge
-     on cream. The wall layout (landscape) turns this off: its wall is 13:1 without help. */
+  /* over the tall cut's sky and window frame, a close cream halo keeps every letter on cream */
   text-shadow:
     0 0 2px rgba(255, 249, 238, 0.95),
     0 0 6px rgba(255, 249, 238, 0.9),
     0 0 18px rgba(255, 249, 238, 0.75);
 }
 
-.hero-content .intro-greeting { color: var(--hero-ink); }
+.hero-eyebrow {
+  margin: 0 0 var(--space-2);
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--hero-ink) 72%, transparent);
+}
 
-.hero-role {
-  width: fit-content;
-  margin: var(--space-3) auto 0;
-  padding: 6px var(--space-3);
-  border-radius: var(--radius-sm);
-  background: rgba(255, 249, 238, 0.88);
+.hero-title {
+  margin: 0;
   font-family: var(--serif);
   font-weight: 600;
-  font-size: clamp(17px, 1.8vw, 22px);
+  font-size: clamp(46px, 6vw, 92px);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
   color: var(--hero-ink);
-  text-shadow: none;
-  text-wrap: balance;
 }
+
+.hero-lede {
+  margin: var(--space-3) auto 0;
+  max-width: 34ch;
+  font-size: clamp(17px, 1.45vw, 21px);
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--hero-ink) 86%, transparent);
+  text-wrap: pretty;
+}
+
+.hero-lede a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.hero-lede a:hover { color: var(--gold); }
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+  text-shadow: none;
+}
+
+.hero-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 0 22px;
+  border-radius: 999px;
+  border: 1.5px solid var(--hero-ink);
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+  transition: transform var(--motion-fast) var(--ease-standard), background-color var(--motion-fast) var(--ease-standard), color var(--motion-fast) var(--ease-standard);
+}
+
+.hero-btn-primary {
+  background: var(--hero-ink);
+  color: #FFF9EE;
+  box-shadow: 3px 3px 0 var(--gold);
+}
+
+.hero-btn-quiet {
+  background: rgba(255, 249, 238, 0.82);
+  color: var(--hero-ink);
+}
+
+.hero-btn:hover { transform: translateY(-2px); }
+.hero-btn-quiet:hover { background: #FFF9EE; }
+.hero-btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 
 .hero-foot {
   display: flex;
@@ -413,60 +474,6 @@ a:focus-visible .hover-frame::after {
   text-align: center;
 }
 
-.intro-headline {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  column-gap: var(--space-5);
-  margin: 0;
-}
-
-.intro-headline > .intro-greeting:first-child { justify-self: end; }
-.intro-headline > .intro-greeting:last-child { justify-self: start; }
-.intro-photo-wrap { justify-self: center; }
-
-/* No portrait (it's commented out in index.html): the two greetings sit side by side, centered. */
-@media not all and (min-aspect-ratio: 4/5) {
-  .intro-headline:not(:has(.intro-photo)) { grid-template-columns: auto auto; justify-content: center; }
-}
-
-.intro-greeting {
-  font-size: clamp(44px, 5.3vw, 96px);
-  line-height: 1.1;
-}
-
-.intro-photo-wrap {
-  display: inline-flex;
-  position: relative;
-}
-
-.intro-photo-wrap::before {
-  content: '';
-  position: absolute;
-  inset: -18px;
-  border-radius: calc(var(--radius-lg) + 14px);
-  background: radial-gradient(circle, rgba(217, 164, 65, 0.55), rgba(165, 106, 130, 0.28) 60%, transparent 75%);
-  filter: blur(22px);
-  pointer-events: none;
-}
-
-.intro-photo {
-  --photo-offset: clamp(6px, 1.6vw, 10px);
-  position: relative;
-  display: block;
-  height: clamp(150px, 34svh, 340px);
-  width: auto;
-  aspect-ratio: 800 / 1202;
-  border-radius: var(--radius-lg);
-  border: 4px solid var(--bg);
-  background: var(--bg-raised);
-  box-shadow:
-    inset 0 2px 0 rgba(255, 255, 255, 0.14),
-    0 0 0 6px var(--gold),
-    var(--photo-offset) var(--photo-offset) 0 0 var(--plum),
-    0 22px 50px -14px rgba(217, 164, 65, 0.55);
-}
-
 .intro-bio {
   margin: 0 auto;
   max-width: var(--measure);
@@ -483,32 +490,11 @@ a:focus-visible .hover-frame::after {
     animation-fill-mode: both;
   }
 
-  .intro-photo {
-    --jump-height: var(--space-3);
-    animation:
-      intro-jump 720ms 700ms 1 both,
-      intro-hover 3400ms ease-in-out 1420ms infinite alternate;
-  }
 }
 
 @keyframes intro-drop-in {
   from { opacity: 0; transform: translateY(24px); }
   to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes intro-jump {
-  0%   { transform: translateY(0) scale(1, 1) rotate(0deg); animation-timing-function: ease-out; }
-  10%  { transform: translateY(8px) scale(1.08, 0.9) rotate(-2deg); animation-timing-function: ease-out; }
-  42%  { transform: translateY(calc(-1 * var(--jump-height))) scale(0.96, 1.06) rotate(3deg); animation-timing-function: ease-in; }
-  68%  { transform: translateY(0) scale(1.12, 0.82) rotate(0deg); animation-timing-function: ease-out; }
-  80%  { transform: translateY(-10px) scale(0.97, 1.04) rotate(-1deg); animation-timing-function: ease-in-out; }
-  92%  { transform: translateY(0) scale(1.03, 0.98) rotate(0deg); }
-  100% { transform: translateY(0) scale(1, 1) rotate(0deg); }
-}
-
-@keyframes intro-hover {
-  from { transform: translateY(0); }
-  to { transform: translateY(-8px); }
 }
 
 /* ---------- Sections shelf ----------
@@ -544,7 +530,9 @@ a:focus-visible .hover-frame::after {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* one equal column per section, however many there are */
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
   gap: clamp(6px, 3vw, 40px);
 }
 
@@ -755,24 +743,6 @@ a:focus-visible .hover-frame::after {
 
 .shelf-flight.is-on { visibility: visible; }
 
-/* A section's ring when an object lands in it: a ripple on top of the squash. */
-.category-icon-wrap { position: relative; }
-
-.category-icon-wrap.is-caught::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border: 2px solid var(--gold);
-  border-radius: 50%;
-  pointer-events: none;
-  animation: ring-catch 700ms ease-out forwards;
-}
-
-@keyframes ring-catch {
-  from { opacity: 0.9; transform: scale(1); }
-  to { opacity: 0; transform: scale(1.7); }
-}
-
 /* Focus moves to the section after a flight; the section itself needs no ring. */
 main > .category:focus { outline: none; }
 
@@ -790,20 +760,14 @@ main > .category:focus { outline: none; }
   font-size: clamp(26px, 3.4vw, 38px);
 }
 
-.category-icon-wrap {
-  margin: 36px auto 0;
-  width: fit-content;
-}
-
-/* The section icon floats in a soap bubble. js/app.js runs the physics: the icon drifts
-   and bumps the walls, a click pokes the bubble, and the shelf objects pop in when they land.
-   The back layer sits behind the icon and the shell (rim, glints, sheen) in front of it, so
-   the icon reads as inside. Both get the same squash transform from the script. */
-.category-icon {
+/* The section's object on a wooden plinth. js/shelf.js draws the 3D object on the canvas
+   (standing on the plinth's top face), sizes the contact shadow, and handles the hop and the
+   landing. Without WebGL the flat icon (.pedestal-still) stands there instead. */
+.pedestal {
   position: relative;
-  width: clamp(96px, 12vw, 140px);
-  height: clamp(96px, 12vw, 140px);
-  color: var(--gold); /* the pixel icons fill with currentColor */
+  width: clamp(150px, 16vw, 200px);
+  aspect-ratio: 1 / 0.92;
+  margin: 26px auto 0;
   cursor: pointer;
   user-select: none;
   -webkit-user-select: none;
@@ -811,86 +775,65 @@ main > .category:focus { outline: none; }
   touch-action: manipulation;
 }
 
-/* soft shadow on the paper below; the script shrinks it as the bubble bobs up */
-.category-icon::after {
-  content: '';
-  position: absolute;
-  left: 20%;
-  right: 20%;
-  bottom: -18px;
-  height: 12px;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(30, 26, 21, 0.16), rgba(30, 26, 21, 0));
-  transform: scaleX(var(--bubble-shadow, 1));
-  opacity: var(--bubble-shadow, 1);
-  pointer-events: none;
-}
-
-.bubble-back,
-.bubble-shell {
+.pedestal-canvas {
   position: absolute;
   inset: 0;
-  border-radius: 50%;
-  pointer-events: none;
-  will-change: transform;
-}
-
-.bubble-back {
-  background: radial-gradient(circle at 38% 34%,
-    rgba(255, 255, 255, 0.7),
-    color-mix(in srgb, var(--bg-raised) 55%, transparent) 55%,
-    color-mix(in srgb, var(--gold) 10%, transparent) 100%);
-}
-
-.bubble-shell {
-  z-index: 2;
-  background:
-    radial-gradient(circle at 31% 25%, rgba(255, 255, 255, 0.95) 0 4.5%, rgba(255, 255, 255, 0) 10%),
-    radial-gradient(ellipse 22% 9% at 33% 22%, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0)),
-    radial-gradient(circle at 71% 77%, rgba(255, 255, 255, 0.6) 0 2.5%, rgba(255, 255, 255, 0) 6%),
-    radial-gradient(circle, transparent 60%, color-mix(in srgb, var(--gold) 12%, transparent) 84%, color-mix(in srgb, var(--gold) 28%, transparent) 100%);
-  box-shadow:
-    inset 0 0 0 1.5px color-mix(in srgb, var(--gold) 50%, transparent),
-    inset -7px -11px 20px color-mix(in srgb, var(--plum) 16%, transparent),
-    inset 8px 10px 18px rgba(255, 255, 255, 0.55);
-}
-
-/* the soapy sheen: a ring of color that slowly swirls */
-.bubble-shell::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: conic-gradient(from 20deg, var(--gold), var(--plum), var(--green), #6f8fb0, var(--gold));
-  -webkit-mask: radial-gradient(circle, transparent 66%, #000 82%, #000 100%);
-  mask: radial-gradient(circle, transparent 66%, #000 82%, #000 100%);
-  opacity: 0.24;
-  mix-blend-mode: multiply;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .bubble-shell::before { animation: bubble-swirl 16s linear infinite; }
-}
-
-@keyframes bubble-swirl { to { transform: rotate(360deg); } }
-
-.bubble-icon {
-  position: absolute;
+  width: 100%;
+  height: 100%;
   z-index: 1;
-  left: 25%;
-  top: 25%;
-  width: 50%;
-  height: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  will-change: transform;
   pointer-events: none;
 }
 
-.bubble-icon svg {
-  width: 84%;
-  height: 84%;
+/* A short block of the shelf's wood, seen a little from above like the plank. */
+.pedestal-plinth {
+  --top: 11px;
+  position: absolute;
+  left: 13%;
+  right: 13%;
+  bottom: 9%;
+  height: 25%;
+  border-radius: 5px 5px 4px 4px;
+  background:
+    linear-gradient(180deg, #C9925C 0, #D9A570 calc(var(--top) - 2px), #F0C894 calc(var(--top) - 1px), #E2AE78 var(--top), rgba(0, 0, 0, 0) var(--top)),
+    linear-gradient(180deg, rgba(0, 0, 0, 0) calc(var(--top) + 5px), rgba(90, 52, 24, 0.16) calc(var(--top) + 6px), rgba(0, 0, 0, 0) calc(var(--top) + 8px), rgba(0, 0, 0, 0) calc(var(--top) + 14px), rgba(255, 220, 170, 0.12) calc(var(--top) + 15px), rgba(0, 0, 0, 0) calc(var(--top) + 17px)),
+    repeating-linear-gradient(92deg, rgba(90, 52, 24, 0) 0 22px, rgba(90, 52, 24, 0.07) 22px 48px, rgba(90, 52, 24, 0) 48px 80px),
+    linear-gradient(180deg, #B97E46 var(--top), #A86D3A 60%, #8E5A2F 100%);
+  box-shadow:
+    inset 5px 0 0 -2px rgba(80, 46, 20, 0.45),
+    inset -5px 0 0 -2px rgba(80, 46, 20, 0.45),
+    inset 0 -2px 0 rgba(60, 34, 14, 0.35),
+    0 22px 22px -18px rgba(70, 40, 18, 0.55),
+    0 4px 6px -2px rgba(70, 40, 18, 0.25);
+}
+
+/* where the object touches the top face; js/shelf.js sets the width */
+.pedestal-shadow {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--top) - 8px);
+  width: 60%;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(70, 38, 14, 0.5), rgba(70, 38, 14, 0));
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.pedestal-still {
+  position: absolute;
+  left: 28%;
+  right: 28%;
+  bottom: calc(9% + 25% - 6px);
+  height: 40%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  color: var(--gold);
+}
+
+.pedestal-still svg {
+  width: 100%;
+  height: 100%;
   fill: none;
   stroke: var(--gold);
   stroke-width: 2.2;
@@ -898,12 +841,31 @@ main > .category:focus { outline: none; }
   stroke-linejoin: round;
 }
 
-.bubble-icon svg.icon-pixel {
-  width: 100%;
-  height: 100%;
+.pedestal-still svg.icon-pixel {
   fill: var(--gold);
   stroke: none;
   shape-rendering: crispEdges;
+}
+
+.pedestal.is-live .pedestal-still { visibility: hidden; }
+
+/* a puff of dust off the top face when a thrown object lands */
+.pedestal.is-caught .pedestal-plinth::before {
+  content: '';
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: calc(var(--top) - 14px);
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--gold) 70%, transparent);
+  pointer-events: none;
+  animation: pedestal-dust 600ms ease-out forwards;
+}
+
+@keyframes pedestal-dust {
+  from { opacity: 0.9; transform: scale(0.7, 0.6); }
+  to { opacity: 0; transform: scale(1.5, 1.2); }
 }
 
 .category-intro {
@@ -1660,175 +1622,6 @@ main > .category:focus { outline: none; }
   color: var(--ink-faint);
 }
 
-/* ---------- Design system ---------- */
-
-.design-system {
-  padding: 90px var(--pad-x) 100px;
-  max-width: 1280px;
-  margin: 0 auto;
-  border-top: 1px solid var(--line);
-}
-
-.ds-title {
-  font-size: clamp(26px, 3.4vw, 38px);
-}
-
-.ds-lede {
-  margin-top: var(--space-4);
-  max-width: var(--measure);
-  color: var(--ink-soft);
-  font-size: 16px;
-}
-
-.ds-block {
-  margin-top: var(--space-7);
-}
-
-.ds-block h3 {
-  font-family: var(--sans);
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ink-faint);
-  margin-bottom: var(--space-4);
-}
-
-.ds-swatches {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-4);
-}
-
-.ds-swatch {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  width: 128px;
-}
-
-.ds-swatch-color {
-  width: 100%;
-  height: 64px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--line-strong);
-}
-
-.ds-swatch-name {
-  font-size: 13px;
-  color: var(--ink-soft);
-}
-
-.ds-swatch-var {
-  font-family: var(--mono);
-  font-size: 11px;
-  color: var(--ink-faint);
-}
-
-.ds-type-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--space-2) var(--space-4);
-  padding: var(--space-3) 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.ds-type-row:first-child { padding-top: 0; }
-
-.ds-sample {
-  font-size: 26px;
-  color: var(--ink);
-}
-
-.ds-sample-serif { font-family: var(--serif); font-weight: 600; }
-.ds-sample-sans { font-family: var(--sans); font-weight: 500; }
-.ds-sample-mono { font-family: var(--mono); font-size: 22px; }
-
-.ds-type-meta {
-  font-family: var(--mono);
-  font-size: 12px;
-  color: var(--ink-faint);
-}
-
-.ds-spacing {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
-.ds-spacing-row {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-}
-
-.ds-spacing-bar {
-  height: 10px;
-  background: var(--gold);
-  border-radius: var(--radius-xs);
-}
-
-.ds-spacing-label {
-  font-family: var(--mono);
-  font-size: 12px;
-  color: var(--ink-soft);
-  width: 110px;
-}
-
-.ds-note-sm {
-  max-width: var(--measure);
-  color: var(--ink-soft);
-  font-size: 15px;
-  margin-bottom: var(--space-4);
-}
-
-.ds-states {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-4);
-}
-
-.ds-demo-btn {
-  font-family: var(--sans);
-  font-weight: 600;
-  font-size: 15px;
-  color: var(--ink);
-  background: var(--bg-raised);
-  border: 1.5px solid var(--line-strong);
-  border-radius: var(--radius-pill);
-  padding: 12px 28px;
-  cursor: pointer;
-  transition: border-color var(--motion-base) var(--ease-standard), box-shadow var(--motion-base) var(--ease-standard), color var(--motion-base) var(--ease-standard);
-}
-
-.ds-demo-btn:hover,
-.ds-demo-btn:focus-visible {
-  border-color: var(--gold);
-  color: var(--gold);
-  box-shadow: var(--shadow-sm);
-}
-
-.ds-demo-btn:disabled {
-  cursor: not-allowed;
-  color: var(--ink-faint);
-  border-color: var(--line);
-}
-
-.ds-source {
-  margin-top: var(--space-7);
-  font-family: var(--mono);
-  font-size: 12px;
-  color: var(--ink-faint);
-}
-
-.ds-source a {
-  color: var(--ink-soft);
-  text-decoration: none;
-}
-
-.ds-source a:hover { color: var(--gold); }
-
 /* ---------- Responsive ---------- */
 
 @media (max-width: 860px) {
@@ -1843,18 +1636,11 @@ main > .category:focus { outline: none; }
   .site-header-nav { gap: var(--space-2); width: 100%; justify-content: space-between; }
   .site-header-name { display: inline-flex; align-items: center; min-height: 24px; }
   .site-header-link { font-size: 14px; }
-  /* "Game" and "Graphic" on phones; the full names stay for screen readers */
+  /* "Game" and "Coding" on phones; the full names stay for screen readers */
   .nav-long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .hero-content { padding-top: var(--space-3); }
-  .intro-headline {
-    grid-template-columns: auto auto;
-    justify-content: center;
-    gap: var(--space-1) var(--space-2);
-  }
-  .intro-greeting { grid-row: 1; font-size: clamp(40px, 12.5vw, 60px); }
-  .intro-photo-wrap { grid-row: 2; grid-column: 1 / -1; }
-  .intro-photo { height: clamp(130px, 25svh, 210px); }
-  .hero-role { font-size: 17px; }
+  .hero-content { padding-top: var(--space-4); }
+  .hero-title { font-size: clamp(42px, 12vw, 58px); }
+  .hero-lede { font-size: 17px; }
   .hero-credit { font-size: 12px; }
 }
 
@@ -1865,11 +1651,9 @@ main > .category:focus { outline: none; }
 
 /* Hero on the wall: on landscape screens the scene is the wide cut, and its upper left
    (x 4-45%, y 8-60% of the frame) is a plain, still, sunlit wall made for this. The
-   photo and headline sit there with no glow or backing, photo first and the words beside
-   it. The frame only ever crops from the right and the bottom, so percentages of the
-   hero's width stay on the wall. The heading is a subgrid so the role line can share its
-   text column without being part of the heading. Portrait screens get the tall cut and
-   the centered layout, over the sky. This comes after the phone rules on purpose:
+   text sits there, left-aligned, with no glow or backing. The frame only ever crops from
+   the right and the bottom, so percentages of the hero's width stay on the wall. Portrait
+   screens get the tall cut and the centered layout, over the sky. This comes after the phone rules on purpose:
    a phone held sideways gets the wall layout too. */
 @media (min-aspect-ratio: 4/5) {
   /* Crop only from the right and mostly from the bottom, so the wall stays put. */
@@ -1877,51 +1661,21 @@ main > .category:focus { outline: none; }
 
   .hero-content {
     flex: none;
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    grid-template-rows: 1fr auto auto 1fr;
-    column-gap: clamp(20px, 2.2vw, 40px);
-    align-content: start;
     width: 41%;
-    max-width: none;
+    max-width: 620px;
     margin: 0 0 0 4%;
-    padding: clamp(24px, 13vh, 150px) 0 var(--space-4);
+    padding: clamp(24px, 12vh, 140px) 0 var(--space-4);
     text-align: left;
-    text-shadow: none;
+    text-shadow: none; /* the wall is plain and bright enough on its own */
   }
 
-  .intro-headline {
-    grid-column: 1 / -1;
-    grid-row: 1 / -1;
-    grid-template-columns: subgrid;
-    grid-template-rows: subgrid;
-    justify-content: normal;
-    gap: normal; /* a subgrid's normal gap is its parent's */
-  }
-
-  .intro-photo-wrap { grid-column: 1; grid-row: 1 / -1; align-self: center; }
-  .intro-headline > .intro-greeting:first-child { grid-column: 2; grid-row: 2; justify-self: start; }
-  .intro-headline > .intro-greeting:last-child { grid-column: 2; grid-row: 3; justify-self: start; }
-  .intro-greeting { grid-row: auto; white-space: nowrap; }
-  .intro-photo { height: clamp(150px, min(34svh, 18vw), 340px); }
-
-  /* No portrait: its column is empty, so drop the gap and the words line up with the wall's edge. */
-  .hero-content:not(:has(.intro-photo)) { column-gap: 0; }
-
-  .hero-role {
-    grid-column: 2;
-    grid-row: 4;
-    align-self: start;
-    width: auto;
-    margin: var(--space-2) 0 0;
-    padding: 0;
-    background: none;
-  }
+  .hero-lede { margin-left: 0; }
+  .hero-actions { justify-content: flex-start; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .category-icon { cursor: default; }
+  .pedestal { cursor: default; }
   .slab,
   .slab-screen img,
   .slab-screen video,
@@ -1939,4 +1693,18 @@ main > .category:focus { outline: none; }
   .slab:hover .slab-screen video,
   .slab-screen:focus-visible img,
   .slab-screen:focus-visible video { transform: none; }
+}
+
+/* A slab with no preview yet (Creative Coding stub): a dark screen with a quiet label. */
+.slab-screen--soon {
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 60%, color-mix(in srgb, var(--slab-glow) 22%, #0d0d0d), #0d0d0d 70%);
+}
+.slab-soon {
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--slab-glow) 70%, #fff);
 }

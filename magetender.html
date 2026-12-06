@@ -99,7 +99,7 @@
         <h2 class="cs-h2">Overview</h2>
       </div>
       <div class="cs-body" data-reveal="slide">
-        <p class="cs-lead"><strong>Magetender is a 2D fantasy game about a wizard-school dropout running a bar</strong> — mixing magical drinks to match a customer's mood, then defending the bar with a quick-time spell system when an order goes badly. I built it over six months with an interdisciplinary team, Team TAAAZED, designing the combat manager and Shader Graph-based UI, and owning every accessibility feature end to end: full controller support with a custom virtual-mouse system, colorblind-accessible UI, Spanish and Arabic localization, one-handed and touch-friendly controls, and sound accessibility.</p>
+        <p class="cs-lead"><strong>MageTender is a 2D fantasy game about a wizard-school dropout running a bar.</strong> You mix magical drinks to match each customer&rsquo;s mood, and when an order goes badly, you defend the bar with quick-time spells. I spent six months on it with a five-person team. I built the combat system and the Shader Graph UI, and I handled accessibility: controller support with a custom virtual mouse, colorblind-friendly UI, one-handed and touch controls, sound accessibility, and the Spanish localization.</p>
       </div>
       <dl class="cs-meta">
         <div data-reveal="rise">
@@ -133,7 +133,7 @@
         <h2 class="cs-h2">Team &amp; timeline</h2>
       </div>
       <div class="cs-body" data-reveal="slide">
-        <p class="cs-lead">Magetender was a six month project built by an interdisciplinary team, Team T.A.A.A.Z.E.D, plus a handful of outside artists and writers who helped with art and dialogue.</p>
+        <p class="cs-lead">Six months, five of us, plus a few outside artists and writers who helped with art and dialogue. As tools lead I also built the JSON pipeline we used to add and tune monsters without touching code, and I put together the Windows and Mac builds.</p>
       </div>
 
       <ul class="cs-team">
@@ -162,7 +162,7 @@
         <div class="cs-col" data-reveal="rise">
           <span class="cs-col-kicker">July &ndash; September</span>
           <h3>Polish and deferred features</h3>
-          <p>Polish, and the features we&rsquo;d put off to make that launch.</p>
+          <p>Polish, plus the features we cut to make that launch.</p>
         </div>
       </div>
     </div>
@@ -176,9 +176,9 @@
         <h2 class="cs-h2">How the core loop works</h2>
       </div>
       <div class="cs-body" data-reveal="slide">
-        <p class="cs-lead">Every customer walks in with a starting mood and a mood they want to leave with, plotted across four axes: calm, elevated, grounded, and dissociative.</p>
-        <p>You talk to them, pick a glass size, choose a base liquid, then layer in solid ingredients, each choice nudges the drink&rsquo;s effect somewhere on that same graph. Serve it close enough to what they wanted and they&rsquo;re happy. Miss badly enough and they come over the bar at you, which is where the fight mechanic I built takes over: a quick-time event where you&rsquo;re reading and pressing attack and defense prompts to come out on top.</p>
-        <p>This is the system from our first vertical slice. The finished game kept this core loop but moved on to its own cast, art, and content from here.</p>
+        <p class="cs-lead">Every customer walks in with a mood and a mood they want to leave with, plotted on a graph with four axes: calm, elevated, grounded and dissociative.</p>
+        <p>You talk to them, pick a glass, pour a base liquid and add ingredients. Each choice pushes the drink somewhere on that graph. Get close to what they wanted and they leave happy. Miss by a lot and they come over the bar at you, and that&rsquo;s where my fight system takes over: a quick-time event where you read attack and defense prompts and hit them in time.</p>
+        <p>This section shows our first vertical slice. The finished game kept the loop but got its own cast, art and content.</p>
       </div>
 
       <figure class="cs-figure cs-wide" data-reveal="fade">
@@ -214,15 +214,15 @@
     <div class="cs-grid">
       <div class="cs-head">
         <span class="cs-index">04</span>
-        <h2 class="cs-h2">What playtesting actually told us</h2>
+        <h2 class="cs-h2">What playtesting told us</h2>
       </div>
       <div class="cs-body">
-        <p class="cs-lead" data-reveal="slide">We ran an in-person playtest with four players after our first real UI pass, then sat down as a team afterward to figure out what to do about it. A few of the findings landed on my side of the game specifically, the rest reshaped the UI as a whole.</p>
+        <p class="cs-lead" data-reveal="slide">After our first real UI pass we ran an in-person playtest with four players, then met as a team to decide what to do with what we saw. Some of it was mine to fix. Most of it changed the UI as a whole.</p>
 
         <div data-reveal="slide">
           <h3>The mood graph&rsquo;s &ldquo;X&rdquo; didn&rsquo;t read</h3>
-          <p>&ldquo;X marks the spot,&rdquo; one player said when we asked what the marker meant. Another thought the X and the drink&rsquo;s target were the same thing: &ldquo;they mean the same thing.&rdquo; Two different playtesters reading one marker as pointing at two different things told us this was a graph problem, not a tutorial problem.</p>
-          <p class="cs-change"><strong>What changed:</strong> we dropped the X for small renders of the actual character heads at their current position, so position and identity read in one glance instead of needing a legend.</p>
+          <p>When we asked what the marker meant, one player said &ldquo;X marks the spot.&rdquo; Another thought the X and the drink&rsquo;s target were the same thing. Two players reading one marker two different ways meant the graph itself was unclear, and more tutorial text wouldn&rsquo;t have fixed that.</p>
+          <p class="cs-change"><strong>What changed:</strong> we replaced the X with a small render of the customer&rsquo;s head at their current mood, so you can see where they are and who they are without a legend.</p>
           <figure class="cs-figure cs-figure--inline is-pixel" style="max-width: 300px">
             <img src="assets/images/magetender/mood-graph.webp" alt="The mood graph: four mood icons on the axes, a red and white target, and a small render of the customer's green head marking their current mood" width="360" height="520" loading="lazy">
             <figcaption>The mood graph on the Steam page, with the customer&rsquo;s head as the marker.</figcaption>
@@ -231,19 +231,19 @@
 
         <div data-reveal="slide">
           <h3>Nobody saw the timer</h3>
-          <p>&ldquo;Didn&rsquo;t see timer the first time,&rdquo; one tester wrote, and that wasn&rsquo;t unique to them, the tutorial never mentioned the timer existed at all, so nobody had a reason to look for it until they&rsquo;d already lost time to it. One tester assumed it only applied to the pour step and ran out of time on the drink as a whole.</p>
-          <p class="cs-change"><strong>What changed:</strong> we made the timer bigger, moved it to the top right, added a line about it to the tutorial, and talked about adding a cue for when it&rsquo;s running low.</p>
+          <p>&ldquo;Didn&rsquo;t see timer the first time,&rdquo; one tester wrote, and they weren&rsquo;t the only one. The tutorial never mentioned the timer, so nobody looked for it until it had already cost them. One tester thought it only covered the pour and ran out of time on the whole drink.</p>
+          <p class="cs-change"><strong>What changed:</strong> we made the timer bigger, moved it to the top right, added it to the tutorial, and talked about a cue for when time is running low.</p>
         </div>
 
         <div data-reveal="slide">
           <h3>Controls that made sense to us didn&rsquo;t make sense cold</h3>
-          <p>Several players didn&rsquo;t know Space swapped between heal and attack. One said &ldquo;W makes me think of west instead of up for some reason,&rdquo; and more than one wanted to rebind keys without backing all the way out to the main menu.</p>
-          <p class="cs-change"><strong>What changed:</strong> keybind remapping moved into the pause menu, and the swap prompt got more visible and stayed on screen longer during a fight.</p>
+          <p>Several players didn&rsquo;t know Space switched between heal and attack. One said &ldquo;W makes me think of west instead of up for some reason.&rdquo; More than one wanted to rebind keys without going back to the main menu.</p>
+          <p class="cs-change"><strong>What changed:</strong> key rebinding moved into the pause menu, and the heal/attack prompt got bigger and stays on screen longer during fights.</p>
         </div>
 
         <div data-reveal="slide">
-          <h3>Combat balance, the part that was mine</h3>
-          <p>Early fights tested too easy, &ldquo;didn&rsquo;t need to heal much,&rdquo; but a specific late fight dragged because the enemy AI could spam healing, and one tester noted that falling behind early in a fight made a comeback feel out of reach. That&rsquo;s a pacing and balance problem in the combat manager, which is what I actually owned, so this feedback went straight into the next pass I made on it. A couple of testers also suggested borrowing timing based inputs, the kind Papa&rsquo;s Pizzeria uses for its mixing step, for brewing under pressure, an idea we were still weighing rather than something we&rsquo;d committed to.</p>
+          <h3>Combat balance (my part)</h3>
+          <p>Early fights were too easy (&ldquo;didn&rsquo;t need to heal much&rdquo;), but one late fight dragged because the enemy could heal over and over. One tester also said that once you fell behind, a comeback felt hopeless. That&rsquo;s pacing in the combat system I owned, so it went straight into my next balancing pass. A couple of testers suggested timing-based inputs for brewing, like the mixing step in Papa&rsquo;s Pizzeria. We talked about it but didn&rsquo;t commit to it.</p>
         </div>
       </div>
     </div>
@@ -254,10 +254,10 @@
     <div class="cs-grid">
       <div class="cs-wide" data-reveal="slide">
         <span class="cs-statement-label">05 &nbsp;What it told us going forward</span>
-        <p class="cs-statement-text">Almost everything that round of feedback touched was <span class="cs-hl">UI and UX</span>, not content or scope.</p>
+        <p class="cs-statement-text">Almost everything this round touched was <span class="cs-hl">UI and UX</span>, not content or scope.</p>
       </div>
       <div class="cs-body" data-reveal="slide">
-        <p class="cs-lead">That was useful to hear plainly: the next sprint&rsquo;s job was tightening the visual language around mood and time pressure before we added anything new on top of it.</p>
+        <p class="cs-lead">So the next sprint went to making mood and time pressure easier to read, before we added anything new.</p>
       </div>
     </div>
   </section>
@@ -280,7 +280,7 @@
 <footer class="cs-footer" id="contact">
   <div class="cs-footer-inner">
     <h2 class="cs-chat">Let&rsquo;s chat</h2>
-    <p class="cs-footer-text">I&rsquo;m looking for roles in UX design, game development, or software engineering, wherever systems and people meet.</p>
+    <p class="cs-footer-text">II&rsquo;m looking for roles in UX design, game development, or software engineering, wherever systems and people meet.rsquo;m open to roles in game development, game reliability and QA, and UX. If youI&rsquo;m looking for roles in UX design, game development, or software engineering, wherever systems and people meet.rsquo;re hiring, II&rsquo;m looking for roles in UX design, game development, or software engineering, wherever systems and people meet.rsquo;d love to hear from you.</p>
     <div class="cs-actions">
       <a class="cs-button cs-button--solid" href="mailto:ederyepe777@gmail.com">ederyepe777@gmail.com <svg aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
       <a class="cs-button" href="https://linkedin.com/in/eder-yepez-cuevas-260156210">LinkedIn</a>

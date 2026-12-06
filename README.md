@@ -9,19 +9,20 @@ No build step, no dependencies. Plain HTML, CSS, and JS.
 
 **Landing page** (`index.html`, the cream "paper" theme):
 
-- **Hero:** an animated desk-by-the-window scene (from Elaborate Backgrounds) behind the
-  "Hey! I'm Eder" headline. The portrait is commented out for now; uncomment it in the
-  hero to bring it back (its layout is still in the CSS).
+- **Hero:** an animated desk-by-the-window scene (from Elaborate Backgrounds) with the
+  intro on the sunlit wall: an eyebrow line, "Hey, I'm Eder.", one sentence, and links to
+  the work and the resume. The portrait is commented out; bringing it back would need a
+  new spot in this layout.
 - **Bio and sections shelf:** three 3D voxel objects on a wooden shelf, one per section.
-  Clicking one tosses it down the page into that section's bubble (`js/shelf.js`).
+  Clicking one tosses it down the page onto that section's pedestal (`js/shelf.js`).
 - **Game Design:** the Magetender feature card, with its tossable 3D ingredients
   (`js/magetender.js`).
 - **UX/UI:** Elaborate Backgrounds, Steadyhand and Haul Board, each in a "slab" window
   that plays a live preview when it scrolls into view.
-- **Graphic Design:** empty for now ("More coming soon").
-- **How this site is built:** the design tokens, rendered live from the CSS.
-- Each section header is a soap bubble with the section's icon floating in it
-  (physics in `js/app.js`).
+- **Creative Coding:** hidden (commented out in `index.html`, with its nav link and shelf slot) until Lil Music Guy has its preview clip and page.
+- Each section header has its shelf object standing on a small wooden plinth, drawn in
+  3D with the same models as the shelf (`js/shelf.js`). It sways, turns a little as you
+  scroll and hops when clicked; a thrown object lands on it.
 
 **Case-study pages** (dark theme, `css/case-study.css`): `magetender.html`,
 `elaborate-backgrounds.html`, `steadyhand.html`, `haul-board.html`.
