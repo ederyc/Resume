@@ -1,8 +1,8 @@
 /* Hero and bio effects (landing page).
 
    Hero: the headline's letters soften and wobble near the cursor (Fraunces' SOFT and WONK
-   axes); a pencil underline scribbles itself under the name; a highlighter swipes behind the
-   key phrase; and on the wall layout, a pencil note points at the laptop in the scene.
+   axes); a pencil underline scribbles itself under the name; and a highlighter swipes behind
+   the key phrase.
 
    Bio: the index card's key phrases get a pencil circle and underline as the card scrolls into
    view, and the pixel kid from the laptop screen runs along the top of the card and jumps down
@@ -151,43 +151,6 @@
 
   const hl = document.querySelector('.hero-hl');
   if (hl) setTimeout(() => hl.classList.add('is-on'), reduceMotion ? 0 : 1250);
-
-  // ---------- the note pointing at the laptop ----------
-  // The scene is the 1600 x 900 frame, covering the hero and anchored top-left, cropping
-  // 30% of any extra height from the top (style.css, .hero-scene in the wall layout).
-
-  const note = document.querySelector('.hero-note');
-  const scene = document.querySelector('.hero-scene');
-  const wall = window.matchMedia('(min-aspect-ratio: 4/5) and (min-width: 900px)');
-  const LAPTOP = [748, 470]; // the left edge of the laptop's screen, in frame pixels
-  let noteDrawn = false;
-  function placeNote() {
-    if (!note || !hero || !scene) return;
-    if (!wall.matches) { note.classList.remove('is-placed'); return; }
-    const W = hero.offsetWidth, H = hero.offsetHeight;
-    const s = Math.max(W / 1600, H / 900);
-    const ox = 0, oy = (H - 900 * s) * 0.3;
-    const tx = ox + LAPTOP[0] * s, ty = oy + LAPTOP[1] * s;
-    note.classList.add('is-placed');
-    // put the arrow's tip on the laptop: the tip is at (104, 22) of the arrow's 120 x 60 box
-    const arrow = note.querySelector('.hero-note-arrow').getBoundingClientRect();
-    const box = note.getBoundingClientRect();
-    const tipX = arrow.left - box.left + arrow.width * (104 / 120);
-    const tipY = arrow.top - box.top + arrow.height * (22 / 60);
-    note.style.left = `${(tx - tipX).toFixed(1)}px`;
-    note.style.top = `${(ty - tipY).toFixed(1)}px`;
-    if (!noteDrawn) {
-      noteDrawn = true;
-      if (reduceMotion) note.querySelector('.hero-note-text').style.opacity = '0.9';
-      else setTimeout(() => draw(note, 0, 380), 1700);
-    }
-  }
-  if (note) {
-    placeNote();
-    window.addEventListener('resize', placeNote);
-    wall.addEventListener?.('change', placeNote);
-    document.fonts?.ready.then(placeNote);
-  }
 
   // ---------- the bio card: marked-up phrases ----------
 
