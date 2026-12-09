@@ -101,12 +101,12 @@
       </div>
       <div class="cs-body" data-reveal="slide">
         <p class="cs-lead"><strong>MageTender is a 2D fantasy game about a wizard-school dropout running a bar.</strong> You mix magical drinks to match each customer&rsquo;s mood, and when an order goes badly, you defend the bar with quick-time spells.</p>
-        <p>I spent six months on it with a five-person team. I built the combat system and the Shader Graph UI, and I handled accessibility: controller support with a custom virtual mouse, colorblind-friendly UI, one-handed and touch controls, sound accessibility, and the Spanish localization.</p>
+        <p>We built it in about six months with a five-person team, from first ideas in January to a finished game in mid-June, then polished it and released it on Steam on October 6. I owned and designed the combat system, wrote dialogue, drew character art, built the Shader Graph UI, and handled accessibility: controller support with a custom virtual mouse, colorblind-friendly UI, one-handed and touch controls, sound accessibility, and the Spanish localization.</p>
       </div>
       <dl class="cs-meta">
         <div data-reveal="rise">
           <dt>My Role</dt>
-          <dd>Designer and programmer, combat systems, UI, and accessibility</dd>
+          <dd>Combat design and programming, dialogue, character art, UI and accessibility</dd>
         </div>
         <div data-reveal="rise">
           <dt>Tools</dt>
@@ -135,13 +135,13 @@
         <h2 class="cs-h2">Team &amp; timeline</h2>
       </div>
       <div class="cs-body" data-reveal="slide">
-        <p class="cs-lead">Six months, five of us, plus a few outside artists and writers who helped with art and dialogue. As tools lead I also built the JSON pipeline we used to add and tune monsters without touching code, and I put together the Windows and Mac builds.</p>
+        <p class="cs-lead">Six months, five of us, plus a few outside artists and writers who helped with art and dialogue. As tools lead I also built the JSON pipeline we used to add and tune monsters without touching code.</p>
       </div>
 
       <ul class="cs-team">
         <li data-reveal="rise"><strong>Ala&rsquo;addin Ghosheh</strong><span>Engine Lead</span></li>
         <li data-reveal="rise"><strong>David Guerrero-Pantoja</strong><span>Production Lead</span></li>
-        <li class="is-me" data-reveal="rise"><strong>Eder Yepez</strong><span>Tools Lead, combat &amp; music</span></li>
+        <li class="is-me" data-reveal="rise"><strong>Eder Yepez</strong><span>Tools Lead: combat, dialogue, character art &amp; music</span></li>
         <li data-reveal="rise"><strong>Zosia Trela</strong><span>Marketing Lead</span></li>
         <li data-reveal="rise"><strong>Tyvin Tandy</strong><span>Audio Design</span></li>
       </ul>
@@ -185,7 +185,7 @@
 
       <figure class="cs-figure cs-wide" data-reveal="fade">
         <img src="assets/images/magetender/customer.webp" alt="A green, one-eyed alien customer holding up an ID card at the bar, with buttons to accept it or call it a fake, and the mood graph in the top right corner" width="1920" height="1080" loading="lazy">
-        <figcaption>Talk to the customer. Screenshots in this section are from the Steam page.</figcaption>
+        <figcaption>Talk to the customer. Screenshots in this section are from the Steam page and were taken before the playtest changes below.</figcaption>
       </figure>
 
       <div class="cs-pair cs-wide">
@@ -245,7 +245,10 @@
 
         <div data-reveal="slide">
           <h3>Combat balance (my part)</h3>
-          <p>Early fights were too easy (&ldquo;didn&rsquo;t need to heal much&rdquo;), but one late fight dragged because the enemy could heal over and over. One tester also said that once you fell behind, a comeback felt hopeless. That&rsquo;s pacing in the combat system I owned, so it went straight into my next balancing pass. A couple of testers suggested timing-based inputs for brewing, like the mixing step in Papa&rsquo;s Pizzeria. We talked about it but didn&rsquo;t commit to it.</p>
+          <p>Early fights were too easy (&ldquo;didn&rsquo;t need to heal much&rdquo;), but one late fight dragged because the enemy could heal over and over. One tester also said that once you fell behind, a comeback felt hopeless.</p>
+          <p>Under that was a question I hadn&rsquo;t settled yet: what does &ldquo;defending&rdquo; actually do? Across playtests I went back and forth. It could be a parry that stops the customer&rsquo;s attack, a buff, a way to win back health you&rsquo;d lost, or nothing at all, where missing a prompt just hurts.</p>
+          <p class="cs-change"><strong>What changed:</strong> defending became regeneration, so landing a defense prompt wins back health. Then I retuned everything around it: how fast your health drains, how much health each customer has, and their resistances.</p>
+          <p>A couple of testers also suggested timing-based inputs for brewing, like the mixing step in Papa&rsquo;s Pizzeria. We talked about it but didn&rsquo;t commit to it.</p>
         </div>
       </div>
     </div>
@@ -282,7 +285,7 @@
 <footer class="cs-footer" id="contact">
   <div class="cs-footer-inner">
     <h2 class="cs-chat">Let&rsquo;s chat</h2>
-    <p class="cs-footer-text">II&rsquo;m looking for roles in UX design, game development, or software engineering, wherever systems and people meet.rsquo;m open to roles in game development, game reliability and QA, and UX. If youI&rsquo;m looking for roles in UX design, game development, or software engineering, wherever systems and people meet.rsquo;re hiring, II&rsquo;m looking for roles in UX design, game development, or software engineering, wherever systems and people meet.rsquo;d love to hear from you.</p>
+    <p class="cs-footer-text">I&rsquo;m open to roles in game development, game reliability and QA, and UX. If you&rsquo;re hiring, I&rsquo;d love to hear from you.</p>
     <div class="cs-actions">
       <a class="cs-button cs-button--solid" href="mailto:ederyepe777@gmail.com">ederyepe777@gmail.com <svg aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
       <a class="cs-button" href="https://linkedin.com/in/eder-yepez-cuevas-260156210">LinkedIn</a>
