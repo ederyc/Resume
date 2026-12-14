@@ -69,4 +69,37 @@
   } else if (chat) {
     chat.classList.add('is-lit');
   }
+
+  // ---------- Footer button icons ----------
+  // The "Let's chat" buttons each get an icon with its own hover animation, and a neon ring
+  // in the link's colour that fills up around it (css/case-study.css):
+  // the envelope opens and a letter rises, the LinkedIn badge flips, the GitHub cat ducks and
+  // peeks back up, and the resume page tilts while its lines write themselves in. The markup
+  // lives here once instead of in every page; the icons are decoration only.
+
+  const GITHUB = document.querySelector('#icon-github path');
+  const LINKEDIN = document.querySelector('#icon-linkedin path');
+  const ICONS = {
+    // back to front: the open flap (hidden until hover), the letter, the envelope, the closed flap
+    email: '<svg viewBox="0 0 24 24"><path class="ico-flap-open" d="M3.5 7L12 -1.5L20.5 7Z"/>' +
+      '<rect class="ico-letter" x="8" y="7" width="8" height="9" rx="1"/>' +
+      '<path class="ico-letter-lines" d="M10 10h4M10 12.5h2.5"/>' +
+      '<rect class="ico-envelope" x="3" y="6.5" width="18" height="12.5" rx="2"/>' +
+      '<path class="ico-flap" d="M3.5 7.2L12 13.4l8.5-6.2"/></svg>',
+    linkedin: LINKEDIN ? `<svg viewBox="0 0 24 24"><path class="ico-fill" d="${LINKEDIN.getAttribute('d')}"/></svg>` : '',
+    github: GITHUB ? `<svg viewBox="0 0 24 24"><path class="ico-fill" d="${GITHUB.getAttribute('d')}"/></svg>` : '',
+    resume: '<svg viewBox="0 0 24 24"><path class="ico-page" d="M6 3h8.5L19 7.5V21H6Z"/>' +
+      '<path class="ico-corner" d="M14.5 3v4.5H19"/>' +
+      '<path class="ico-line" d="M9 11.5h7"/><path class="ico-line ico-line--2" d="M9 14.5h7"/><path class="ico-line ico-line--3" d="M9 17.5h4"/></svg>',
+  };
+  // The neon ring: two arcs that start at the bottom and fill up both sides, overlapping a
+  // little at the top so they close without a seam, in the link's own colour (css/case-study.css).
+  const RING = '<svg class="cs-ring" viewBox="0 0 56 56" aria-hidden="true">' +
+    '<path d="M28 54.5A26.5 26.5 0 1 1 29.85 1.57"/><path d="M28 54.5A26.5 26.5 0 1 0 26.15 1.57"/></svg>';
+  document.querySelectorAll('.cs-button[data-icon]').forEach((button) => {
+    const svg = ICONS[button.dataset.icon];
+    if (!svg) return;
+    button.insertAdjacentHTML('afterbegin', `<span class="cs-ico cs-ico--${button.dataset.icon}" aria-hidden="true">${svg}</span>`);
+    if (button.classList.contains('cs-button--icon')) button.insertAdjacentHTML('beforeend', RING);
+  });
 })();

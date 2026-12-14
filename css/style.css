@@ -391,8 +391,15 @@ a:focus-visible .hover-frame::after {
   font-weight: 600;
   font-size: 15px;
   text-decoration: none;
-  transition: transform var(--motion-fast) var(--ease-standard), background-color var(--motion-fast) var(--ease-standard), color var(--motion-fast) var(--ease-standard);
+  /* --mx/--my: a few pixels toward the cursor (js/hero-fx.js). Both they and the press squash
+     spring back with a little overshoot. */
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  translate: var(--mx, 0px) var(--my, 0px);
+  transition: transform var(--motion-fast) var(--ease-standard), background-color var(--motion-fast) var(--ease-standard), color var(--motion-fast) var(--ease-standard),
+    translate var(--move-dur, 450ms) var(--spring), scale var(--press-dur, 450ms) var(--spring);
 }
+.hero-btn.is-near { --move-dur: 140ms; }
+.hero-btn:active { scale: 1.05 0.9; --press-dur: 70ms; }
 
 .hero-btn-primary {
   background: var(--hero-ink);
@@ -775,6 +782,9 @@ main > .category:focus { outline: none; }
   touch-action: manipulation;
 }
 
+.pedestal.is-live { cursor: grab; }
+.pedestal.is-live:active { cursor: grabbing; }
+
 .pedestal-canvas {
   position: absolute;
   inset: 0;
@@ -890,13 +900,6 @@ main > .category:focus { outline: none; }
   min-height: 1px;
   color: var(--ink-soft);
   font-size: 16px;
-}
-
-.category-empty {
-  margin-top: 56px;
-  font-style: italic;
-  color: var(--ink-faint);
-  font-size: 15px;
 }
 
 .project-list {
@@ -1501,16 +1504,6 @@ main > .category:focus { outline: none; }
   color: var(--ink-soft);
 }
 
-.steam-link {
-  display: inline-block;
-  margin-top: 22px;
-  color: var(--ink);
-  text-decoration: none;
-  font-weight: 600;
-}
-
-.steam-link:hover { color: var(--gold); }
-
 .project-links {
   margin-top: 22px;
   display: flex;
@@ -1840,7 +1833,8 @@ main > .category:focus { outline: none; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .pedestal { cursor: default; }
+  .pedestal, .pedestal.is-live { cursor: default; }
+  .hero-btn:active { scale: none; }
   .slab,
   .slab-screen img,
   .slab-screen video,

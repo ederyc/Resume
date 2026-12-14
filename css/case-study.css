@@ -250,6 +250,24 @@
   color: #fff;
 }
 
+/* About page: a portrait photo stands on the right of the hero and fades into the black
+   page on its left and bottom, so the title sits on dark beside it. On narrow screens the
+   photo fills the width and fades at the bottom instead. */
+.cs-hero--portrait { --photo-w: min(58%, 760px); }
+.cs-hero--portrait .cs-hero-media { left: auto; width: var(--photo-w); }
+.cs-hero--portrait .cs-hero-media img { object-position: 62% 22%; }
+.cs-hero--portrait::after {
+  background:
+    linear-gradient(90deg, #000 calc(100% - var(--photo-w)), rgba(0, 0, 0, 0.55) calc(100% - var(--photo-w) + 10%), rgba(0, 0, 0, 0) calc(100% - var(--photo-w) + 32%)),
+    linear-gradient(0deg, #000 0%, rgba(0, 0, 0, 0) 32%);
+}
+@media (max-width: 760px) {
+  .cs-hero--portrait { --photo-w: 100%; }
+  .cs-hero--portrait::after {
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 35%, rgba(0, 0, 0, 0.7) 62%, #000 88%);
+  }
+}
+
 .cs-hero-arrow {
   position: absolute;
   right: var(--pad-r);
@@ -412,7 +430,7 @@
     border-color 0.3s var(--ease-ui);
 }
 
-.cs-button svg {
+.cs-button > svg {
   width: 16px;
   height: 14px;
   flex: none;
@@ -427,10 +445,122 @@
   box-shadow: 0 14px 34px -14px rgba(217, 164, 65, 0.55);
 }
 
-.cs-button:hover svg,
-.cs-button:focus-visible svg { transform: translateX(3px); }
+.cs-button:hover > svg,
+.cs-button:focus-visible > svg { transform: translateX(3px); }
 
 .cs-button:active { transform: translateY(0) scale(0.98); }
+
+/* Footer contact buttons: round, icon only (the link's aria-label names it), black with
+   silver icons that brighten to white. Each icon animates on hover or keyboard focus; the
+   icons are added by js/project.js. */
+.cs-button--icon {
+  --btn-bg: #0B0B0B;
+  justify-content: center;
+  width: 56px;
+  min-height: 56px;
+  padding: 0;
+  color: #C9CCD1;
+}
+.cs-button--icon { position: relative; }
+.cs-button--icon[data-icon="email"] { --neon: #FF5A4E; }
+.cs-button--icon[data-icon="linkedin"] { --neon: #3D9BFF; }
+.cs-button--icon[data-icon="github"] { --neon: #F4F4F5; }
+.cs-button--icon[data-icon="resume"] { --neon: #3EE6A6; }
+.cs-button--icon:hover,
+.cs-button--icon:focus-visible {
+  --btn-bg: #0E0E0E;
+  border-color: transparent;
+  background: var(--btn-bg);
+  color: var(--neon);
+  box-shadow: 0 0 22px -6px var(--neon), inset 0 0 14px -6px var(--neon);
+}
+.cs-button--icon:hover .cs-ico svg,
+.cs-button--icon:focus-visible .cs-ico svg { filter: drop-shadow(0 0 3px var(--neon)); }
+
+/* the neon ring sits over the button's own outline and fills up from the bottom */
+.cs-button--icon > .cs-ring {
+  position: absolute;
+  inset: -1px;
+  width: calc(100% + 2px);
+  height: calc(100% + 2px);
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke: var(--neon);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 86;
+  stroke-dashoffset: 86;
+  filter: drop-shadow(0 0 2px var(--neon)) drop-shadow(0 0 6px var(--neon));
+  transform: none;
+  transition: stroke-dashoffset 0.45s var(--ease-ui);
+}
+.cs-button--icon:hover > .cs-ring,
+.cs-button--icon:focus-visible > .cs-ring { stroke-dashoffset: 0; transform: none; }
+.cs-ico {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  flex: none;
+}
+.cs-ico svg {
+  width: 24px;
+  height: 24px;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cs-ico svg * { transform-box: view-box; }
+.cs-ico .ico-fill { fill: currentColor; stroke: none; }
+
+/* email: the closed flap folds away, the open flap swings up behind, and a letter slides
+   up out of the envelope. The envelope is filled with the button's colour (--btn-bg) so it
+   hides the letter until it rises. */
+.cs-ico--email :is(.ico-envelope, .ico-flap-open) { fill: var(--btn-bg, #0B0B0B); transition: fill 0.3s var(--ease-ui); }
+.cs-ico--email .ico-letter { fill: var(--btn-bg, #0B0B0B); stroke-width: 1.4; transform: translateY(3px); transition: transform 0.35s var(--ease-ui); }
+.cs-ico--email .ico-letter-lines { stroke-width: 1.2; transform: translateY(3px); transition: transform 0.35s var(--ease-ui); }
+.cs-ico--email .ico-flap { transform-origin: 12px 7px; transition: transform 0.2s var(--ease-ui); }
+.cs-ico--email .ico-flap-open { transform-origin: 12px 7px; transform: scaleY(0); transition: transform 0.25s var(--ease-ui); }
+
+/* resume: the page lifts and tilts, its corner flicks, and the lines write in one by one */
+.cs-ico--resume svg { transition: transform 0.3s var(--ease-ui); }
+.cs-ico--resume .ico-corner { transform-origin: 16.75px 5.25px; transition: transform 0.3s var(--ease-ui); }
+.cs-ico--resume .ico-line { stroke-dasharray: 8; stroke-dashoffset: 0; }
+
+/* LinkedIn: the badge flips all the way round */
+.cs-ico--linkedin svg { transition: transform 0.6s cubic-bezier(0.34, 1.4, 0.64, 1); }
+
+/* GitHub: the cat ducks out of sight, then peeks back up */
+.cs-ico--github { overflow: hidden; border-radius: 50%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .cs-button:is(:hover, :focus-visible) .cs-ico--email .ico-flap { transform: scaleY(0); }
+  .cs-button:is(:hover, :focus-visible) .cs-ico--email .ico-flap-open { transform: scaleY(1); transition-delay: 0.12s; }
+  .cs-button:is(:hover, :focus-visible) .cs-ico--email .ico-letter,
+  .cs-button:is(:hover, :focus-visible) .cs-ico--email .ico-letter-lines { transform: translateY(-7px); transition-delay: 0.12s; }
+
+  .cs-button:is(:hover, :focus-visible) .cs-ico--resume svg { transform: translateY(-2px) rotate(-8deg); }
+  .cs-button:is(:hover, :focus-visible) .cs-ico--resume .ico-corner { transform: scale(-1); }
+  .cs-button:is(:hover, :focus-visible) .cs-ico--resume .ico-line { animation: ico-write 0.35s var(--ease-ui) both; }
+  .cs-button:is(:hover, :focus-visible) .cs-ico--resume .ico-line--2 { animation-delay: 0.1s; }
+  .cs-button:is(:hover, :focus-visible) .cs-ico--resume .ico-line--3 { animation-delay: 0.2s; }
+
+  .cs-button:is(:hover, :focus-visible) .cs-ico--linkedin svg { transform: perspective(60px) rotateY(360deg); }
+
+  .cs-button:is(:hover, :focus-visible) .cs-ico--github svg { animation: ico-peek 0.6s var(--ease-ui); }
+}
+@keyframes ico-write { from { stroke-dashoffset: 8; } to { stroke-dashoffset: 0; } }
+@keyframes ico-peek {
+  0% { transform: translateY(0); }
+  35% { transform: translateY(110%); }
+  36% { transform: translateY(110%) rotate(-12deg); }
+  75% { transform: translateY(-12%) rotate(6deg); }
+  100% { transform: translateY(0) rotate(0); }
+}
 
 .cs-button--solid {
   background: var(--gold);
@@ -646,8 +776,6 @@
   color: var(--ink);
 }
 
-.cs-statement + .cs-statement-after { margin-top: 2em; }
-
 /* The highlighter sweeps in once the line has slid into place. */
 .cs-hl {
   padding: 0 0.12em;
@@ -702,74 +830,6 @@
 }
 
 .cs-stat { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
-
-/* Each bar grows at the same speed, so it takes as long to fill as the page
-   took to paint: 2.7 s before, 1.4 s after. The value appears as it lands. */
-.cs-race {
-  padding: 28px clamp(20px, 3vw, 36px) 32px;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: var(--bg-raised);
-}
-
-.cs-race-title {
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--ink);
-}
-
-.cs-body .cs-race-title { font-size: 15px; color: var(--ink); line-height: 1.5; }
-
-.cs-race-row {
-  display: grid;
-  grid-template-columns: minmax(7rem, auto) 1fr 3.5rem;
-  align-items: center;
-  gap: 16px;
-  margin-top: 20px;
-}
-
-.cs-body .cs-race-label,
-.cs-race-label {
-  font-size: 14px;
-  line-height: 1.4;
-  color: var(--ink-soft);
-}
-
-.cs-race-track {
-  height: 12px;
-  border-radius: var(--radius-pill);
-  background: #1C1C1C;
-  overflow: hidden;
-}
-
-.cs-race-bar {
-  display: block;
-  height: 100%;
-  width: calc(var(--value) / var(--max) * 100%);
-  border-radius: inherit;
-  background: var(--bar, var(--ink-faint));
-  transform-origin: left center;
-}
-
-.cs-race-value {
-  font-family: var(--mono);
-  font-size: 15px;
-  color: var(--ink);
-  text-align: right;
-}
-
-.js .cs-race .cs-race-bar {
-  transform: scaleX(0);
-  transition: transform calc(var(--value) * 1s) linear 0.3s;
-}
-
-.js .cs-race .cs-race-value {
-  opacity: 0;
-  transition: opacity 0.3s var(--ease-ui) calc(var(--value) * 1s + 0.3s);
-}
-
-.js .cs-race.is-in .cs-race-bar { transform: scaleX(1); }
-.js .cs-race.is-in .cs-race-value { opacity: 1; }
 
 /* ---------- Next project ---------- */
 
@@ -1026,17 +1086,13 @@
   .cs-band img,
   .cs-next-card { border-radius: 12px; }
   .cs-band--crop img { aspect-ratio: 4 / 3; }
-  .cs-race-row { grid-template-columns: 1fr 3.5rem; gap: 8px 12px; }
-  .cs-race-label { grid-column: 1 / -1; }
   .cs-team { grid-template-columns: 1fr; }
   .cs-next-arrow { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .js [data-reveal],
-  .js [data-reveal] .cs-hl,
-  .js .cs-race .cs-race-bar,
-  .js .cs-race .cs-race-value {
+  .js [data-reveal] .cs-hl {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;

@@ -13,7 +13,8 @@ No build step, no dependencies. Plain HTML, CSS, and JS.
   intro on the sunlit wall: an eyebrow line, "Hey, I'm Eder.", one sentence, and links to
   the work and the resume. The portrait is commented out; bringing it back would need a
   new spot in this layout.
-- **Bio and sections shelf:** three 3D voxel objects on a wooden shelf, one per section.
+- **Bio and sections shelf:** 3D voxel objects on a wooden shelf, one per section (two while
+  Creative Coding is hidden).
   Clicking one tosses it down the page onto that section's pedestal (`js/shelf.js`).
 - **Game Design:** the MageTender feature card, with its tossable 3D ingredients
   (`js/magetender.js`).
@@ -24,8 +25,26 @@ No build step, no dependencies. Plain HTML, CSS, and JS.
   3D with the same models as the shelf (`js/shelf.js`). It sways, turns a little as you
   scroll and hops when clicked; a thrown object lands on it.
 
+**Cartoon cursor** (`js/cursor.js`, `css/cursor.css`, on every page but the 404): a soft 3D
+arrowhead and a rubber-hose glove, drawn in SVG and shaded with SVG lighting filters, with
+springs for stretch, lean, squash and the morph between poses. The glove points over links (including the shelf's section objects) and opens over things
+you can push around (the pedestal objects and the MageTender sign), closing while you hold. Links that
+leave the page get a paper tag ("Steam ↗", "Resume ↗", "View"; override with
+`data-cursor-label`), short text links shrink it, clicks leave an ink burst, and it idles
+with a little loop when left still. The tip
+always sits exactly on the real pointer. It stays off (the system cursor stays) on touch
+and pen, with reduced motion, forced colours or increased contrast, over text fields and
+iframes, and when `localStorage.cursor` is `"system"`.
+
 **Case-study pages** (dark theme, `css/case-study.css`): `magetender.html`,
 `elaborate-backgrounds.html`, `haul-board.html`.
+
+The "Let's chat" footer buttons get animated icons (envelope opens, LinkedIn badge flips,
+GitHub cat peeks, resume page writes itself) from `data-icon`, added by `js/project.js`.
+
+**About page** (`about.html`, same dark theme): the guitar photo stands on the right of the
+hero and fades into the page (`.cs-hero--portrait`), then three sections: how I got here,
+how I work, and outside of work. Every "About" link in the site's navigation points here.
 
 **404 page** (`404.html`): GitHub Pages shows it for any missing address. A bubble floats,
 pops, and drops the Game Design controller onto the floor; clicking the controller blows a

@@ -509,10 +509,10 @@
     const gl = canvas.getContext('webgl2', { antialias: true, alpha: true, premultipliedAlpha: true });
     if (!gl) return;
     let meshProg, bitsProg;
-    try { meshProg = Voxel.program(gl, VS_MESH, FS_MESH); bitsProg = Voxel.program(gl, VS_BITS, FS_BITS); } catch { return; }
+    try { meshProg = window.Voxel.program(gl, VS_MESH, FS_MESH); bitsProg = window.Voxel.program(gl, VS_BITS, FS_BITS); } catch { return; }
     const loc = (p, n) => gl.getAttribLocation(p, n), uni = (p, n) => gl.getUniformLocation(p, n);
 
-    const upload = (m) => Voxel.upload(gl, meshProg, m);
+    const upload = (m) => window.Voxel.upload(gl, meshProg, m);
 
     // the sprites, cut into separate pieces and extruded
     const specs = [

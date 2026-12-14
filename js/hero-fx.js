@@ -152,6 +152,39 @@
   const hl = document.querySelector('.hero-hl');
   if (hl) setTimeout(() => hl.classList.add('is-on'), reduceMotion ? 0 : 1250);
 
+  // ---------- the hero buttons lean toward the cursor ----------
+  // Within a short reach, each button drifts up to 6px toward the pointer; style.css springs it
+  // back when the pointer leaves, and squashes it on press.
+
+  const buttons = [...document.querySelectorAll('.hero-btn')];
+  if (finePointer && !reduceMotion && hero && buttons.length) {
+    const REACH = 40, MAX = 6;
+    let pointer = null, raf = 0;
+    const frame = () => {
+      raf = 0;
+      for (const btn of buttons) {
+        const r = btn.getBoundingClientRect();
+        const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+        const near = pointer &&
+          Math.abs(pointer.x - cx) < r.width / 2 + REACH &&
+          Math.abs(pointer.y - cy) < r.height / 2 + REACH;
+        btn.classList.toggle('is-near', !!near);
+        if (near) {
+          btn.style.setProperty('--mx', `${clamp((pointer.x - cx) * 0.18, -MAX, MAX).toFixed(1)}px`);
+          btn.style.setProperty('--my', `${clamp((pointer.y - cy) * 0.3, -MAX, MAX).toFixed(1)}px`);
+        } else {
+          btn.style.removeProperty('--mx');
+          btn.style.removeProperty('--my');
+        }
+      }
+    };
+    hero.addEventListener('pointermove', (e) => {
+      pointer = { x: e.clientX, y: e.clientY };
+      if (!raf) raf = requestAnimationFrame(frame);
+    });
+    hero.addEventListener('pointerleave', () => { pointer = null; if (!raf) raf = requestAnimationFrame(frame); });
+  }
+
   // ---------- the bio card: marked-up phrases ----------
 
   const card = document.querySelector('[data-bio-card]');
