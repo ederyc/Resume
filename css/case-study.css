@@ -20,7 +20,13 @@
   --pad-r: clamp(20px, 6vw, 120px);
   --wrap: 1360px;
 
-  --cs-body: #D8D2C2;
+  /* Neutral greys (the cream of the homepage would read muddy next to the silver accent).
+     Headings are near-white, body copy a step down, labels quieter still; all pass WCAG AA
+     on black. */
+  --ink: #F4F4F2;
+  --ink-soft: #A8A8A4;
+  --ink-faint: #8E8E8A;
+  --cs-body: #CFCFCA;
   --cs-line: #1E1E1E;
   --cs-hl-ink: #14110A;
   /* the project pages' one accent: silver-white, which also glows as neon */
@@ -357,7 +363,7 @@
 
 .cs-lead {
   font-size: clamp(19px, 1.65vw, 25px);
-  line-height: 1.75;
+  line-height: 1.55;
   color: var(--ink);
 }
 
@@ -366,7 +372,7 @@
 .cs-body p,
 .cs-col p {
   font-size: clamp(17px, 1.3vw, 20px);
-  line-height: 1.8;
+  line-height: 1.7;
   color: var(--cs-body);
 }
 
@@ -377,7 +383,7 @@
 .cs-body h3,
 .cs-col h3 {
   font-size: clamp(19px, 1.5vw, 23px);
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.4;
   color: var(--ink);
 }
@@ -656,7 +662,7 @@
   font-family: var(--mono);
   font-size: 13px;
   letter-spacing: 0.06em;
-  color: var(--cs-accent);
+  color: var(--ink-soft);
 }
 
 .cs-col h3 { margin-bottom: 0.6em; }
@@ -689,7 +695,7 @@
   font-family: var(--mono);
   font-size: 13px;
   letter-spacing: 0.06em;
-  color: var(--cs-accent);
+  color: var(--ink-soft);
 }
 
 .cs-checklist {
@@ -790,27 +796,23 @@
   color: var(--ink);
 }
 
-/* The highlighter sweeps in once the line has slid into place. */
+/* A bright underline sweeps under the key words once the line has slid into place. It
+   sits just below the letters, so the words themselves stay crisp white on black. */
 .cs-hl {
-  padding: 0 0.12em;
-  border-radius: 4px;
-  color: var(--cs-hl-ink);
-  background: linear-gradient(var(--cs-accent), var(--cs-accent)) no-repeat 0 0 / 100% 100%;
+  color: #FFFFFF;
+  background: linear-gradient(rgba(var(--cs-accent-rgb), 0.85), rgba(var(--cs-accent-rgb), 0.85)) no-repeat 0 100% / 100% 0.07em;
+  padding-bottom: 0.04em;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
 
 .js [data-reveal] .cs-hl {
-  color: var(--ink);
-  background-size: 0% 100%;
-  transition: background-size 0.8s var(--ease-out-quart), color 0.4s var(--ease-ui);
+  background-size: 0% 0.07em;
+  transition: background-size 0.8s var(--ease-out-quart);
   transition-delay: 0.7s;
 }
 
-.js [data-reveal].is-in .cs-hl {
-  color: var(--cs-hl-ink);
-  background-size: 100% 100%;
-}
+.js [data-reveal].is-in .cs-hl { background-size: 100% 0.07em; }
 
 /* ---------- Results: stats and the first-paint race ---------- */
 
@@ -1124,7 +1126,7 @@
     transform: none !important;
     transition: none !important;
   }
-  .js [data-reveal] .cs-hl { color: var(--cs-hl-ink); background-size: 100% 100%; }
+  .js [data-reveal] .cs-hl { background-size: 100% 0.07em; }
   .cs-chat { transition: none; }
   .cs-next-card img,
   .cs-button,
