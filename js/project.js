@@ -58,8 +58,8 @@
   }
 
   // ---------- "Let's chat" ----------
-  // Turns gold a second after it comes into view, and fades back to cream
-  // when it leaves, so it plays again on the next visit.
+  // Lights up like a neon sign a second after it comes into view, and goes dark
+  // again when it leaves, so it plays again on the next visit.
 
   const chat = document.querySelector('.cs-chat');
   if (chat && canObserve && !reduceMotion) {

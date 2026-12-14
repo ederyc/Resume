@@ -23,6 +23,10 @@
   --cs-body: #D8D2C2;
   --cs-line: #1E1E1E;
   --cs-hl-ink: #14110A;
+  /* the project pages' one accent: silver-white, which also glows as neon */
+  --cs-accent: #E8EAED;
+  --cs-accent-rgb: 232, 234, 237;
+  --gold: var(--cs-accent); /* shared rules from style.css (focus ring, hover frame) follow suit */
 
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
   --ease-in-quart: cubic-bezier(0.5, 0, 0.75, 0);
@@ -83,8 +87,8 @@
 
 .rail-logo:hover,
 .rail-logo:focus-visible {
-  color: var(--gold);
-  filter: drop-shadow(0 0 10px rgba(217, 164, 65, 0.55));
+  color: var(--cs-accent);
+  filter: drop-shadow(0 0 10px rgba(var(--cs-accent-rgb), 0.55));
 }
 
 .rail-nav {
@@ -111,7 +115,7 @@
   transition: color 0.2s var(--ease-ui);
 }
 
-/* A short gold tick that grows on the rail's inner edge. The link is rotated
+/* A short neon tick that grows on the rail's inner edge. The link is rotated
    180deg, so "left" here lands on the right-hand side of the rail. */
 .rail-link::before {
   content: '';
@@ -120,13 +124,16 @@
   left: -18px;
   width: 2px;
   height: 100%;
-  background: var(--gold);
+  border-radius: 2px;
+  background: #F4F4F5;
+  box-shadow: 0 0 4px #F4F4F5, 0 0 10px rgba(244, 244, 245, 0.7);
   transform: translateY(-50%) scaleY(0);
   transition: transform 0.3s var(--ease-ui);
 }
 
 .rail-link:hover,
-.rail-link:focus-visible { color: var(--ink); }
+.rail-link:focus-visible,
+.rail-link[aria-current="page"] { color: #FFFFFF; text-shadow: 0 0 8px rgba(244, 244, 245, 0.55); }
 
 .rail-link:hover::before,
 .rail-link:focus-visible::before { transform: translateY(-50%) scaleY(0.6); }
@@ -154,7 +161,14 @@
   width: 22px;
   height: 22px;
   fill: currentColor;
+  transition: filter 0.3s var(--ease-ui);
 }
+.rail-icon--linkedin { --neon: #3D9BFF; }
+.rail-icon--email { --neon: #FF5A4E; }
+.rail-icon:hover,
+.rail-icon:focus-visible { color: var(--neon, #F4F4F5); }
+.rail-icon:hover svg,
+.rail-icon:focus-visible svg { filter: drop-shadow(0 0 3px var(--neon, #F4F4F5)) drop-shadow(0 0 8px var(--neon, #F4F4F5)); }
 
 .rail-icon:hover,
 .rail-icon:focus-visible {
@@ -282,7 +296,7 @@
   transition: opacity 1s var(--ease-in-quart), transform 1s var(--ease-in-quart), border-color 0.3s var(--ease-ui);
 }
 
-.cs-hero-arrow:hover { border-color: var(--gold); color: var(--gold); }
+.cs-hero-arrow:hover { border-color: var(--cs-accent); color: var(--cs-accent); }
 
 .cs-hero-arrow.is-away {
   opacity: 0;
@@ -419,7 +433,7 @@
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-pill);
   background: #0B0B0B;
-  color: var(--gold);
+  color: var(--cs-accent);
   font-size: 16px;
   font-weight: 500;
   text-decoration: none;
@@ -440,9 +454,9 @@
 .cs-button:hover,
 .cs-button:focus-visible {
   transform: translateY(-2px);
-  border-color: var(--gold);
+  border-color: var(--cs-accent);
   background: #141210;
-  box-shadow: 0 14px 34px -14px rgba(217, 164, 65, 0.55);
+  box-shadow: 0 14px 34px -14px rgba(var(--cs-accent-rgb), 0.55);
 }
 
 .cs-button:hover > svg,
@@ -563,13 +577,13 @@
 }
 
 .cs-button--solid {
-  background: var(--gold);
-  border-color: var(--gold);
+  background: var(--cs-accent);
+  border-color: var(--cs-accent);
   color: var(--cs-hl-ink);
 }
 
 .cs-button--solid:hover,
-.cs-button--solid:focus-visible { background: #E4B358; }
+.cs-button--solid:focus-visible { background: #FFFFFF; border-color: #FFFFFF; }
 
 /* ---------- Figures ---------- */
 
@@ -642,7 +656,7 @@
   font-family: var(--mono);
   font-size: 13px;
   letter-spacing: 0.06em;
-  color: var(--gold);
+  color: var(--cs-accent);
 }
 
 .cs-col h3 { margin-bottom: 0.6em; }
@@ -675,7 +689,7 @@
   font-family: var(--mono);
   font-size: 13px;
   letter-spacing: 0.06em;
-  color: var(--gold);
+  color: var(--cs-accent);
 }
 
 .cs-checklist {
@@ -702,22 +716,22 @@
   top: calc(16px + 0.5em);
   width: 14px;
   height: 7px;
-  border-left: 2px solid var(--gold);
-  border-bottom: 2px solid var(--gold);
+  border-left: 2px solid var(--cs-accent);
+  border-bottom: 2px solid var(--cs-accent);
   transform: rotate(-45deg);
 }
 
 .cs-change {
   margin-top: 1.2em;
   padding: 16px 20px;
-  border-left: 2px solid var(--gold);
+  border-left: 2px solid var(--cs-accent);
   border-radius: 0 10px 10px 0;
-  background: rgba(217, 164, 65, 0.06);
+  background: rgba(var(--cs-accent-rgb), 0.06);
 }
 
 .cs-body p.cs-change { margin-top: 1.2em; }
 
-.cs-change strong { color: var(--gold); }
+.cs-change strong { color: var(--cs-accent); }
 
 /* ---------- Team ---------- */
 
@@ -754,7 +768,7 @@
   color: var(--ink-soft);
 }
 
-.cs-team .is-me { border-color: rgba(217, 164, 65, 0.5); }
+.cs-team .is-me { border-color: rgba(var(--cs-accent-rgb), 0.5); }
 
 /* ---------- Statement ---------- */
 
@@ -781,7 +795,7 @@
   padding: 0 0.12em;
   border-radius: 4px;
   color: var(--cs-hl-ink);
-  background: linear-gradient(var(--gold), var(--gold)) no-repeat 0 0 / 100% 100%;
+  background: linear-gradient(var(--cs-accent), var(--cs-accent)) no-repeat 0 0 / 100% 100%;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
@@ -915,8 +929,8 @@
 .cs-next-card:hover .cs-next-arrow,
 .cs-next-card:focus-visible .cs-next-arrow {
   transform: translateX(4px);
-  background: var(--gold);
-  border-color: var(--gold);
+  background: var(--cs-accent);
+  border-color: var(--cs-accent);
   color: var(--cs-hl-ink);
 }
 
@@ -940,10 +954,23 @@
   transition: color 1s var(--ease-out-quart);
 }
 
-/* Turns gold a beat after it scrolls into view, and back when it leaves. */
+/* A beat after it scrolls into view it switches on like a neon sign: a couple of
+   flickers, then a steady white glow. It goes dark again when it leaves. */
 .cs-chat.is-lit {
-  color: var(--gold);
+  color: var(--cs-accent);
+  text-shadow: 0 0 10px rgba(var(--cs-accent-rgb), 0.55), 0 0 32px rgba(var(--cs-accent-rgb), 0.35);
   transition-delay: 1s;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cs-chat.is-lit { animation: cs-neon-on 0.9s 1s steps(1, end) both; }
+}
+@keyframes cs-neon-on {
+  0% { color: var(--ink); text-shadow: none; }
+  12% { color: var(--cs-accent); text-shadow: 0 0 10px rgba(var(--cs-accent-rgb), 0.55); }
+  20% { color: var(--ink); text-shadow: none; }
+  34% { color: var(--cs-accent); text-shadow: 0 0 10px rgba(var(--cs-accent-rgb), 0.55); }
+  40% { color: rgba(var(--cs-accent-rgb), 0.45); text-shadow: none; }
+  52%, 100% { color: var(--cs-accent); text-shadow: 0 0 10px rgba(var(--cs-accent-rgb), 0.55), 0 0 32px rgba(var(--cs-accent-rgb), 0.35); }
 }
 
 .cs-footer-text {
@@ -977,7 +1004,7 @@
   text-decoration: none;
 }
 
-.cs-footer-fine a:hover { color: var(--gold); }
+.cs-footer-fine a:hover { color: var(--cs-accent); }
 
 /* ---------- Scroll reveal ---------- */
 

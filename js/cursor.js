@@ -67,7 +67,7 @@
   }
 
   function inspect(target) {
-    const info = { mode: 'arrow', label: '', small: false };
+    const info = { mode: 'arrow', label: '', neon: '', small: false };
     if (!(target instanceof Element)) return info;
     if (target.closest('iframe') || target.closest(TEXT_FIELD)) { info.mode = 'system'; return info; }
     if (target.closest(GRAB)) info.mode = 'grab';
@@ -75,6 +75,7 @@
     if (info.mode !== 'arrow') {
       const link = target.closest('a[href]');
       info.label = labelFor(link);
+      if (info.label) info.neon = getComputedStyle(target.closest('[data-icon], a[href]')).getPropertyValue('--neon').trim();
       info.small = info.mode === 'point' && isSmallLink(link);
     }
     return info;
@@ -271,6 +272,8 @@
     if (mode === 'system') { setVisible(false); setLabel(''); return; }
     setVisible(true);
     setPose(mode === 'grab' && pressed ? 'grabbing' : mode);
+    if (info.neon) tag.style.setProperty('--tag-neon', info.neon);
+    else tag.style.removeProperty('--tag-neon');
     setLabel(info.label);
     S.size.to = info.small ? 0.8 : 1;
   }

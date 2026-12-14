@@ -39,6 +39,48 @@
 .toon-tag.is-flipped { transform-origin: 100% 0; translate: -100% 0; }
 .toon-tag.is-on { transform: rotate(-5deg) scale(1); opacity: 1; }
 
+/* On the dark project pages the paper tag is a small neon sign instead, in the link's own
+   colour (--tag-neon, from the link's --neon) or white. Each time it appears it switches on
+   like a real tube, flickering a few times before it holds, then hums with a slow, faint
+   pulse while it stays up. */
+html.cs-page .toon-tag {
+  --glow: var(--tag-neon, #F4F4F5);
+  --dim: color-mix(in srgb, var(--glow) 22%, #101010);
+  border-color: var(--dim);
+  background: rgba(8, 8, 8, 0.9);
+  box-shadow: none;
+  color: var(--dim);
+}
+html.cs-page .toon-tag.is-on {
+  animation: tag-neon-on 0.75s steps(1, end) both, tag-neon-hum 2.6s 0.75s ease-in-out infinite;
+}
+@keyframes tag-neon-on {
+  0%, 9%, 18%, 40% {
+    color: var(--dim); border-color: var(--dim); box-shadow: none; text-shadow: none;
+  }
+  6%, 14%, 28%, 52%, 100% {
+    color: var(--glow); border-color: var(--glow);
+    box-shadow: 0 0 8px -1px var(--glow), 0 0 20px -6px var(--glow), inset 0 0 6px -2px var(--glow);
+    text-shadow: 0 0 4px var(--glow), 0 0 10px var(--glow);
+  }
+  34% {
+    color: color-mix(in srgb, var(--glow) 55%, #101010); border-color: color-mix(in srgb, var(--glow) 55%, #101010);
+    box-shadow: 0 0 4px -2px var(--glow); text-shadow: none;
+  }
+}
+@keyframes tag-neon-hum {
+  0%, 100% {
+    color: var(--glow); border-color: var(--glow);
+    box-shadow: 0 0 8px -1px var(--glow), 0 0 20px -6px var(--glow), inset 0 0 6px -2px var(--glow);
+    text-shadow: 0 0 4px var(--glow), 0 0 10px var(--glow);
+  }
+  50% {
+    color: var(--glow); border-color: var(--glow);
+    box-shadow: 0 0 11px 0 var(--glow), 0 0 26px -4px var(--glow), inset 0 0 8px -2px var(--glow);
+    text-shadow: 0 0 5px var(--glow), 0 0 14px var(--glow);
+  }
+}
+
 /* The ink "pow" on click: rays burst outward and fade, the star spins and shrinks. */
 .toon-burst {
   position: fixed;
