@@ -1,8 +1,8 @@
 /* Hero and bio effects (landing page).
 
    Hero: the headline's letters soften and wobble near the cursor (Fraunces' SOFT and WONK
-   axes); a pencil underline scribbles itself under the name; and a highlighter swipes behind
-   the key phrase.
+   axes), and the same wave sweeps through them once on its own when the page opens; and a
+   highlighter swipes behind the key phrase.
 
    Bio: the index card's key phrases get a pencil circle and underline as the card scrolls into
    view, and the pixel kid from the laptop screen runs along the top of the card and jumps down
@@ -94,52 +94,63 @@
     };
     split(title);
 
-    // the pencil underline under the name, scribbled in two passes
-    const name = title.querySelector('.hero-name');
-    if (name) {
-      const place = () => {
-        name.querySelector('.hero-underline')?.remove();
-        const w = name.offsetWidth * 1.06, h = Math.max(10, name.offsetHeight * 0.32);
-        const svg = inkSvg('hero-underline', w, h, [
-          `M${w * 0.01} ${h * 0.62} C ${w * 0.3} ${h * 0.35}, ${w * 0.62} ${h * 0.7}, ${w * 0.99} ${h * 0.38}`,
-          `M${w * 0.08} ${h * 0.82} C ${w * 0.38} ${h * 0.62}, ${w * 0.7} ${h * 0.86}, ${w * 0.95} ${h * 0.6}`,
-        ]);
-        name.append(svg);
-        return svg;
-      };
-      const svg = place();
-      draw(svg, 900, 520);
-      let rt = 0;
-      window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(place, 150); });
+    // The letters near the cursor soften (SOFT), turn wonky (WONK), lift and tilt a little.
+    // e is the effect's strength for one letter, 0 to 1.
+    const shape = (ch, i, e) => {
+      ch.style.setProperty('--soft', (e * 100).toFixed(0));
+      ch.style.setProperty('--wonk', e > 0.35 ? 1 : 0);
+      ch.style.setProperty('--lift', `${(-e * 0.09).toFixed(3)}em`);
+      ch.style.setProperty('--tilt', `${(Math.sin(i * 2.3) * e * 7).toFixed(2)}deg`);
+    };
+    const flatten = () => {
+      title.classList.remove('is-wobbling');
+      for (const ch of letters) for (const v of ['--soft', '--wonk', '--lift', '--tilt']) ch.style.removeProperty(v);
+    };
+    const centersOf = () => letters.map((ch) => { const r = ch.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
+    const smooth = (k) => k * k * (3 - 2 * k);
+
+    // Once, on open, the same effect sweeps through the headline from left to right on its
+    // own, like light passing over it. A real cursor in the hero takes over straight away.
+    let sweeping = 0;
+    if (!reduceMotion) {
+      const SWEEP_MS = 1100, REACH = 150;
+      setTimeout(() => {
+        const centers = centersOf();
+        const box = title.getBoundingClientRect();
+        const from = box.left - REACH, to = box.right + REACH;
+        const t0 = performance.now();
+        title.classList.add('is-wobbling');
+        const tick = (now) => {
+          const t = Math.min(1, (now - t0) / SWEEP_MS);
+          const x = from + (to - from) * (0.5 - Math.cos(t * Math.PI) / 2); // eases in and out
+          letters.forEach((ch, i) => shape(ch, i, smooth(clamp(1 - Math.abs(x - centers[i][0]) / REACH, 0, 1))));
+          if (t < 1) sweeping = requestAnimationFrame(tick);
+          else { sweeping = 0; flatten(); }
+        };
+        sweeping = requestAnimationFrame(tick);
+      }, 1300); // after the headline has risen in and the underline is drawn
     }
 
-    // The letters near the cursor soften (SOFT), turn wonky (WONK), lift and tilt a little.
     if (finePointer && !reduceMotion && hero) {
       let centers = null, pointer = null, raf = 0;
-      const measure = () => { centers = letters.map((ch) => { const r = ch.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }); };
       const frame = () => {
         raf = 0;
         if (!pointer) return;
-        if (!centers) measure();
+        if (!centers) centers = centersOf();
         letters.forEach((ch, i) => {
           const [x, y] = centers[i];
-          const k = clamp(1 - Math.hypot(pointer.x - x, (pointer.y - y) * 1.4) / 170, 0, 1);
-          const e = k * k * (3 - 2 * k);
-          ch.style.setProperty('--soft', (e * 100).toFixed(0));
-          ch.style.setProperty('--wonk', e > 0.35 ? 1 : 0);
-          ch.style.setProperty('--lift', `${(-e * 0.09).toFixed(3)}em`);
-          ch.style.setProperty('--tilt', `${(Math.sin(i * 2.3) * e * 7).toFixed(2)}deg`);
+          shape(ch, i, smooth(clamp(1 - Math.hypot(pointer.x - x, (pointer.y - y) * 1.4) / 170, 0, 1)));
         });
       };
       hero.addEventListener('pointermove', (e) => {
+        if (sweeping) { cancelAnimationFrame(sweeping); sweeping = 0; }
         pointer = { x: e.clientX, y: e.clientY };
         title.classList.add('is-wobbling');
         if (!raf) raf = requestAnimationFrame(frame);
       });
       hero.addEventListener('pointerleave', () => {
         pointer = null;
-        title.classList.remove('is-wobbling');
-        for (const ch of letters) for (const v of ['--soft', '--wonk', '--lift', '--tilt']) ch.style.removeProperty(v);
+        flatten();
       });
       const reset = () => { centers = null; };
       window.addEventListener('scroll', reset, { passive: true });

@@ -42,6 +42,15 @@ iframes, and when `localStorage.cursor` is `"system"`.
 The "Let's chat" footer buttons get animated icons (envelope opens, LinkedIn badge flips,
 GitHub cat peeks, resume page writes itself) from `data-icon`, added by `js/project.js`.
 
+**MageTender page extras** (`js/mt-page.js`): the game's sign hangs from the top of the hero
+(CSS), the key art stands as a tilted slab with the 3D ingredients drifting around it (voxel
+models from `js/voxel.js`), and a small pixel mood graph acts out the playtest fix, the X
+turning into the customer's head.
+
+**Homepage motion** (`js/app.js`): sections rise and settle in as they arrive, and the project
+windows and pedestals drift against the scroll for depth. The headline's letter wave also
+sweeps through once on its own when the page opens (`js/hero-fx.js`).
+
 **About page** (`about.html`, same dark theme): the guitar photo stands on the right of the
 hero and fades into the page (`.cs-hero--portrait`), then three sections: how I got here,
 how I work, and outside of work. Every "About" link in the site's navigation points here.

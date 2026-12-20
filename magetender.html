@@ -78,11 +78,12 @@
     <figure class="cs-hero-media">
       <img src="assets/images/magetender/hero.webp" alt="" width="1920" height="1080" fetchpriority="high">
     </figure>
+    <!-- The game's sign, hanging from the top of the hero on its chains (css/case-study.css). -->
+    <div class="mt-hero-sign" aria-hidden="true"><img src="assets/magetender/sign.png" alt="" width="576" height="296"></div>
     <div class="cs-hero-text">
       <div class="cs-hero-inner">
         <p class="cs-hero-mark">
-          MageTender
-          <span class="cs-hero-mark-sep" aria-hidden="true"></span>
+          <span class="visually-hidden">MageTender:</span>
           <span class="cs-hero-mark-sub">Game design, Team TAAAZED</span>
         </p>
         <h1 class="cs-hero-title">Mix the right drink, or defend the bar</h1>
@@ -102,12 +103,12 @@
       </div>
       <div class="cs-body" data-reveal="slide">
         <p class="cs-lead"><strong>MageTender is a 2D fantasy game about a wizard-school dropout running a bar.</strong> You mix magical drinks to match each customer&rsquo;s mood, and when an order goes badly, you defend the bar with quick-time spells.</p>
-        <p>We built it in about six months with a five-person team, from first ideas in late December 2025 to a finished game in mid-June, then polished it and released it on Steam on October 6. I owned and designed the combat system, wrote dialogue, drew character art, built the Shader Graph UI, and handled accessibility: controller support with a custom virtual mouse, colorblind-friendly UI, one-handed and touch controls, sound accessibility, and the Spanish localization.</p>
+        <p>We built it in about six months with a five-person team, from first ideas in late December 2025 to a finished game in mid-June, then polished it and released it on Steam on October 6. I was one of the game&rsquo;s two creative leads. I owned and designed the combat system, wrote all of the music (the main theme, the fight theme and three character themes), wrote dialogue, drew character art, built the Shader Graph UI, and handled accessibility: controller support with a custom virtual mouse, colorblind-friendly UI, one-handed and touch controls, sound accessibility, and the Spanish localization.</p>
       </div>
       <dl class="cs-meta">
         <div data-reveal="rise">
           <dt>My Role</dt>
-          <dd>Combat design and programming, dialogue, character art, UI and accessibility</dd>
+          <dd>Co-creative lead: combat design and programming, music, dialogue, character art, UI and accessibility</dd>
         </div>
         <div data-reveal="rise">
           <dt>Tools</dt>
@@ -124,9 +125,13 @@
     </div>
   </section>
 
-  <div class="cs-band is-pixel" data-reveal="fade">
-    <img src="assets/images/MagetenderCover.jpg" alt="MageTender cover art: a pixel-art wizard's tavern and tower at dusk" width="460" height="215" loading="lazy">
-  </div>
+  <!-- The key art as a tilted slab with the game's ingredients drifting around it (js/mt-page.js). -->
+  <section class="mt-showcase" data-mt-showcase aria-label="MageTender key art">
+    <div class="mt-showcase-art">
+      <div class="mt-slab"><img src="assets/magetender/keyart.png" alt="MageTender's title screen: the logo over a timber-framed tavern and a stone wizard tower at dusk" width="249" height="298" loading="lazy"></div>
+    </div>
+    <canvas class="mt-showcase-items" aria-hidden="true"></canvas>
+  </section>
 
   <!-- ===== 02 Team & timeline ===== -->
   <section class="cs-section">
@@ -142,7 +147,7 @@
       <ul class="cs-team">
         <li data-reveal="rise"><strong>Ala&rsquo;addin Ghosheh</strong><span>Engine Lead</span></li>
         <li data-reveal="rise"><strong>David Guerrero-Pantoja</strong><span>Production Lead</span></li>
-        <li class="is-me" data-reveal="rise"><strong>Eder Yepez</strong><span>Tools Lead: combat, dialogue, character art &amp; music</span></li>
+        <li class="is-me" data-reveal="rise"><strong>Eder Yepez</strong><span>Co-creative lead &amp; tools lead: combat, music, dialogue &amp; character art</span></li>
         <li data-reveal="rise"><strong>Zosia Trela</strong><span>Marketing Lead</span></li>
         <li data-reveal="rise"><strong>Tyvin Tandy</strong><span>Audio Design</span></li>
       </ul>
@@ -226,10 +231,15 @@
           <h3>The mood graph&rsquo;s &ldquo;X&rdquo; didn&rsquo;t read</h3>
           <p>When we asked what the marker meant, one player said &ldquo;X marks the spot.&rdquo; Another thought the X and the drink&rsquo;s target were the same thing. Two players reading one marker two different ways meant the graph itself was unclear, and more tutorial text wouldn&rsquo;t have fixed that.</p>
           <p class="cs-change"><strong>What changed:</strong> we replaced the X with a small render of the customer&rsquo;s head at their current mood, so you can see where they are and who they are without a legend.</p>
-          <figure class="cs-figure cs-figure--inline is-pixel" style="max-width: 300px">
-            <img src="assets/images/magetender/mood-graph.webp" alt="The mood graph: four mood icons on the axes, a red and white target, and a small render of the customer's green head marking their current mood" width="360" height="520" loading="lazy">
-            <figcaption>The mood graph on the Steam page, with the customer&rsquo;s head as the marker.</figcaption>
-          </figure>
+          <div class="mt-graph-pair">
+            <figure class="mt-graph" data-mt-graph data-reveal="fade">
+              <figcaption>The fix: the X that players misread becomes the customer.</figcaption>
+            </figure>
+            <figure class="cs-figure is-pixel">
+              <img src="assets/images/magetender/mood-graph.webp" alt="The mood graph: four mood icons on the axes, a red and white target, and a small render of the customer's green head marking their current mood" width="360" height="520" loading="lazy">
+              <figcaption>The mood graph on the Steam page, with the customer&rsquo;s head as the marker.</figcaption>
+            </figure>
+          </div>
         </div>
 
         <div data-reveal="slide">
@@ -301,6 +311,8 @@
 </footer>
 
 <script src="js/project.js"></script>
+<script src="js/voxel.js" defer></script>
+<script src="js/mt-page.js" defer></script>
 <script src="js/cursor.js" defer></script>
 </body>
 </html>

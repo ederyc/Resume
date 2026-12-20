@@ -1,6 +1,7 @@
 /* Homepage behaviour: replaying the intro animation, the hero's background video, the
-   project slabs (tilt, preview video, live wallpaper) and the torn paper edges between
-   sections. Wrapped in a function so none of these names become page globals. */
+   project slabs (tilt, preview video, live wallpaper), the torn paper edges between
+   sections, the sections' entrances and the scroll depth. Wrapped in a function so none of
+   these names become page globals. */
 (function () {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -353,4 +354,48 @@
   }
 
   initPaperSheets();
+
+  // Sections rise and settle in once as they scroll into view (styles: .enter, style.css).
+  function initEntrances() {
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) return;
+    const els = document.querySelectorAll('.category-title, .category-intro, .mt-card, .project-row, .site-footer');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-in');
+        io.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -12% 0px' });
+    els.forEach((el) => { el.classList.add('enter'); io.observe(el); });
+  }
+
+  // Depth: project windows and section pedestals drift against the scroll, each by a share
+  // of its distance from the middle of the screen, so they read as nearer than the page.
+  function initDepth() {
+    if (prefersReducedMotion) return;
+    const layers = [...document.querySelectorAll('.slab, .pedestal')].map((el) => ({
+      el, depth: el.classList.contains('pedestal') ? 0.14 : 0.07,
+    }));
+    if (!layers.length) return;
+    layers.forEach(({ el }) => el.classList.add('has-depth'));
+    let raf = 0;
+    function update() {
+      raf = 0;
+      const mid = window.innerHeight / 2;
+      for (const { el, depth } of layers) {
+        const r = el.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > window.innerHeight + 200) continue;
+        // measure without our own offset, so the motion doesn't feed back into itself
+        const own = parseFloat(el.style.getPropertyValue('--depth-y')) || 0;
+        const offset = (r.top - own + r.height / 2 - mid) * -depth;
+        el.style.setProperty('--depth-y', `${offset.toFixed(1)}px`);
+      }
+    }
+    window.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  }
+
+  initEntrances();
+  initDepth();
 })();
