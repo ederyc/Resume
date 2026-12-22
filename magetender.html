@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MageTender — Eder Yepez Cuevas</title>
-<meta name="description" content="MageTender: a 2D fantasy bar-management and combat game by Eder Yepez Cuevas.">
+<meta name="description" content="MageTender, a fantasy bartending game on Steam. Eder Yepez Cuevas designed and programmed its combat, wrote its music, and was one of its two creative leads.">
 <script>document.documentElement.classList.add('js');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,14 +18,14 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Eder Yepez Cuevas">
 <meta property="og:title" content="MageTender — Eder Yepez Cuevas">
-<meta property="og:description" content="MageTender: a 2D fantasy bar-management and combat game by Eder Yepez Cuevas.">
+<meta property="og:description" content="MageTender, a fantasy bartending game on Steam. Eder Yepez Cuevas designed and programmed its combat, wrote its music, and was one of its two creative leads.">
 <meta property="og:url" content="https://ederyc.github.io/Resume/magetender.html">
 <meta property="og:image" content="https://ederyc.github.io/Resume/assets/share/magetender.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="MageTender: a pixel-art tavern with a ghostly customer at the bar">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" as="image" href="assets/images/magetender/hero.webp">
+<link rel="preload" as="image" href="assets/images/magetender/hero-combat.webp">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/cursor.css">
 <link rel="stylesheet" href="css/case-study.css">
@@ -76,7 +76,7 @@
   <!-- ===== Hero ===== -->
   <section class="cs-hero" style="--hero-pos: 50% 35%">
     <figure class="cs-hero-media">
-      <img src="assets/images/magetender/hero.webp" alt="" width="1920" height="1080" fetchpriority="high">
+      <img src="assets/images/magetender/hero-combat.webp" alt="" width="1920" height="1080" fetchpriority="high">
     </figure>
     <!-- The game's sign, hanging from the top of the hero on its chains (css/case-study.css). -->
     <div class="mt-hero-sign" aria-hidden="true"><img src="assets/magetender/sign.png" alt="" width="576" height="296"></div>
@@ -84,7 +84,7 @@
       <div class="cs-hero-inner">
         <p class="cs-hero-mark">
           <span class="visually-hidden">MageTender:</span>
-          <span class="cs-hero-mark-sub">Game design, Team TAAAZED</span>
+          <span class="cs-hero-mark-sub">Combat design &amp; co-creative lead</span>
         </p>
         <h1 class="cs-hero-title">Mix the right drink, or defend the bar</h1>
       </div>
@@ -104,11 +104,17 @@
       <div class="cs-body" data-reveal="slide">
         <p class="cs-lead"><strong>MageTender is a 2D fantasy game about a wizard-school dropout running a bar.</strong> You mix magical drinks to match each customer&rsquo;s mood, and when an order goes badly, you defend the bar with quick-time spells.</p>
         <p>We built it in about six months with a five-person team, from first ideas in late December 2025 to a finished game in mid-June, then polished it and released it on Steam on October 6. I was one of the game&rsquo;s two creative leads. I owned and designed the combat system, wrote all of the music (the main theme, the fight theme and three character themes), wrote dialogue, drew character art, built the Shader Graph UI, and handled accessibility: controller support with a custom virtual mouse, colorblind-friendly UI, one-handed and touch controls, sound accessibility, and the Spanish localization.</p>
+        <ul class="cs-glance">
+          <li><b>The game</b> Mix drinks to move each customer&rsquo;s mood. Miss badly and you fight them.</li>
+          <li><b>My part</b> Combat design and programming, all of the music, dialogue, character art, UI and accessibility.</li>
+          <li><b>Team</b> Five people, six months to a finished game, out on Steam since October 6, 2026.</li>
+          <li><b>Start here</b> <a href="#combat">The fight in seven seconds</a> and its tuning history, then <a href="#music">the music</a>.</li>
+        </ul>
       </div>
       <dl class="cs-meta">
         <div data-reveal="rise">
           <dt>My Role</dt>
-          <dd>Co-creative lead: combat design and programming, music, dialogue, character art, UI and accessibility</dd>
+          <dd>Co-creative lead: combat design and programming, music, dialogue, character art, UI, accessibility and tools</dd>
         </div>
         <div data-reveal="rise">
           <dt>Tools</dt>
@@ -116,7 +122,7 @@
         </div>
         <div data-reveal="rise">
           <dt>Timeline</dt>
-          <dd>2025&ndash;2026</dd>
+          <dd>Dec 2025 &ndash; Oct 2026</dd>
         </div>
       </dl>
       <div class="cs-actions">
@@ -133,21 +139,126 @@
     <canvas class="mt-showcase-items" aria-hidden="true"></canvas>
   </section>
 
-  <!-- ===== 02 Team & timeline ===== -->
-  <section class="cs-section">
+  <!-- ===== 02 The fight (my system) ===== -->
+  <section class="cs-section" id="combat">
     <div class="cs-grid">
       <div class="cs-head">
         <span class="cs-index">02</span>
+        <h2 class="cs-h2">The fight: my system</h2>
+      </div>
+      <div class="cs-body" data-reveal="slide">
+        <p class="cs-lead">When a drink misses badly, the customer comes over the bar. That fight is mine: I designed it, programmed it in C#, tuned it through playtests and wrote its music (it&rsquo;s in <a href="#music">the next section</a>).</p>
+      </div>
+
+      <figure class="cs-figure cs-video cs-wide" data-reveal="fade">
+        <video src="assets/images/magetender/combat.mp4" poster="assets/images/magetender/combat-poster.jpg" width="1280" height="720" muted loop playsinline controls preload="metadata" aria-label="Seven seconds of a MageTender fight against Argon the Destroyer"></video>
+        <figcaption>Seven seconds of a fight with Argon the Destroyer, cut from the MageTender teaser on Steam. Left: the heal bank. Right: the attack bank. The green flash is a finished heal.</figcaption>
+      </figure>
+
+      <div class="cs-body">
+        <div data-reveal="slide">
+          <h3>How it plays</h3>
+          <ol class="cs-rules">
+            <li><strong>Two banks, one set of keys.</strong> Each bank deals a random five-key sequence (WASD, the arrow keys or a controller) with its own six-second timer. Space switches which bank you&rsquo;re typing into.</li>
+            <li><strong>Your health is always draining,</strong> 5 points a second. Doing nothing loses a fight in 20 seconds.</li>
+            <li><strong>Finish the heal sequence</strong> to win back 18 health, about 3.6 seconds of drain.</li>
+            <li><strong>Finish the attack sequence</strong> to hit the customer for 15 of their 100 health. Seven hits win.</li>
+            <li><strong>A wrong key or an empty timer</strong> doesn&rsquo;t hurt you. It throws that sequence away and deals a new one, so the drain is the only pressure.</li>
+          </ol>
+          <p>Both timers run all the time, so the fight is a juggling act: heal enough to stay up, switch, land a hit, switch back before the bank you weren&rsquo;t watching runs out.</p>
+        </div>
+
+        <div data-reveal="slide">
+          <h3>Why defending heals instead of blocking</h3>
+          <p>In my first version, defending blocked. Finish the defense sequence and the customer&rsquo;s attack missed; fail it and you took the hit. On March 13 I changed the rule: your health drains the whole fight, and a finished defense heals you instead.</p>
+          <p class="cs-change"><strong>What changed:</strong> a missed prompt stopped costing anything on its own, because the drain already does that job. Every heal became a way to climb back after falling behind. The playtest notes behind the later tuning are in section 05.</p>
+        </div>
+
+        <div data-reveal="slide">
+          <h3>How the numbers moved</h3>
+          <div class="cs-table-wrap">
+            <table class="cs-table">
+              <caption>Every value change to the fight, from my commits to the team&rsquo;s repo. The summer polish may have moved them again.</caption>
+              <thead><tr><th scope="col">Date</th><th scope="col">Change</th></tr></thead>
+              <tbody>
+                <tr><td>Jan 28</td><td>First prototype: 100 health on each side, 20 damage a hit.</td></tr>
+                <tr><td>Feb 11</td><td>The bank system: five-key sequences, 5 seconds per bank.</td></tr>
+                <tr><td>Feb 19&ndash;24</td><td>Player health 100 &rarr; 60, then up to 80 once the tutorial went in.</td></tr>
+                <tr><td>Mar 11</td><td>New orb attack. Damage per hit 20 &rarr; 15, bank time 5 &rarr; 8 seconds, player health back to 100.</td></tr>
+                <tr><td>Mar 12</td><td>Bank time 8 &rarr; 6 seconds.</td></tr>
+                <tr><td>Mar 13</td><td><strong>Blocking replaced:</strong> health drains 5 a second, and a finished defense heals 14.</td></tr>
+                <tr><td>May 27</td><td>Heal per defense 14 &rarr; 18.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 03 The music ===== -->
+  <section class="cs-section" id="music">
+    <div class="cs-grid">
+      <div class="cs-head">
+        <span class="cs-index">03</span>
+        <h2 class="cs-h2">The music</h2>
+      </div>
+      <div class="cs-body" data-reveal="slide">
+        <p class="cs-lead">I wrote all of MageTender&rsquo;s music. These are the two pieces players hear most: the title theme that opens the game, and the theme under every fight.</p>
+
+        <!-- The player: js/soundtrack.js builds the waveform and controls from these tracks.
+             Without JavaScript each track keeps its own audio controls. Peaks come from
+             tools/audio/peaks.py (96 bars). -->
+        <div class="st" data-soundtrack>
+          <div class="st-deck" hidden>
+            <button class="st-play" type="button" aria-label="Play">
+              <svg class="st-ring" viewBox="0 0 100 100" aria-hidden="true"><circle class="st-ring-track" cx="50" cy="50" r="46"/><circle class="st-ring-fill" cx="50" cy="50" r="46" pathLength="100"/></svg>
+              <svg class="st-icon st-icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l10.9-6.8a.8.8 0 0 0 0-1.4L9.2 4.5A.8.8 0 0 0 8 5.2z"/></svg>
+              <svg class="st-icon st-icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg>
+            </button>
+            <div class="st-now">
+              <p class="st-kicker"><img class="st-mug" src="assets/magetender/mug.png" alt="" width="75" height="75"><span class="st-kicker-text">Soundtrack</span></p>
+              <p class="st-title" aria-live="polite"></p>
+              <p class="st-time"><span class="st-cur">0:00</span> / <span class="st-dur">0:00</span></p>
+            </div>
+            <div class="st-wave" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" aria-valuetext="0:00">
+              <canvas aria-hidden="true"></canvas>
+              <span class="st-hover" aria-hidden="true"></span>
+            </div>
+          </div>
+          <ol class="st-list">
+            <li class="st-track" data-title="Title theme" data-note="The first thing you hear: it plays on the title screen" data-peaks="15,11,39,42,17,74,23,39,34,30,42,52,56,65,44,72,60,51,61,50,58,75,87,78,70,78,63,76,62,77,71,70,62,56,63,68,46,56,63,49,48,52,60,61,83,65,59,78,60,64,78,43,65,67,61,80,72,73,65,57,69,56,57,67,68,58,67,63,54,58,66,60,79,81,69,48,57,64,52,66,100,48,53,53,52,51,44,40,62,53,62,41,56,43,49,39">
+              <span class="st-track-name"><b>Title theme</b> <span>Plays on the title screen</span></span>
+              <span class="st-track-len">1:54</span>
+              <audio controls preload="metadata" src="assets/audio/magetender-title-theme.mp3"><a href="assets/audio/magetender-title-theme.mp3">Download the title theme (MP3)</a></audio>
+            </li>
+            <li class="st-track" data-title="Fight theme" data-note="Plays under every fight" data-peaks="47,51,51,53,54,56,51,64,58,57,60,63,63,68,71,75,76,71,68,63,65,77,74,75,80,63,64,61,78,96,100,98,99,68,96,95,77,93,92,67,81,78,70,79,72,86,83,82,73,25,11,11,11,11,11,23,59,55,54,60,60,56,68,72,71,73,73,67,61,68,69,66,63,66,66,67,62,62,70,67,74,62,66,66,69,69,74,72,66,48,50,55,57,58,60,8">
+              <span class="st-track-name"><b>Fight theme</b> <span>Plays under every fight</span></span>
+              <span class="st-track-len">2:01</span>
+              <audio controls preload="metadata" src="assets/audio/magetender-fight-theme.mp3"><a href="assets/audio/magetender-fight-theme.mp3">Download the fight theme (MP3)</a></audio>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 04 Team & timeline ===== -->
+  <section class="cs-section">
+    <div class="cs-grid">
+      <div class="cs-head">
+        <span class="cs-index">04</span>
         <h2 class="cs-h2">Team &amp; timeline</h2>
       </div>
       <div class="cs-body" data-reveal="slide">
-        <p class="cs-lead">Six months, five of us, plus a few outside artists and writers who helped with art and dialogue. As tools lead I also built the JSON pipeline we used to add and tune monsters without touching code.</p>
+        <p class="cs-lead">Six months, five of us, plus a few outside artists and writers who helped with art and dialogue. As tools lead I also built the JSON pipeline we used to add monsters without touching code.</p>
       </div>
 
       <ul class="cs-team">
         <li data-reveal="rise"><strong>Ala&rsquo;addin Ghosheh</strong><span>Engine Lead</span></li>
         <li data-reveal="rise"><strong>David Guerrero-Pantoja</strong><span>Production Lead</span></li>
-        <li class="is-me" data-reveal="rise"><strong>Eder Yepez</strong><span>Co-creative lead &amp; tools lead: combat, music, dialogue &amp; character art</span></li>
+        <li class="is-me" data-reveal="rise"><strong>Eder Yepez Cuevas</strong><span>Co-creative lead &amp; tools lead: combat, music, dialogue &amp; character art</span></li>
         <li data-reveal="rise"><strong>Zosia Trela</strong><span>Marketing Lead</span></li>
         <li data-reveal="rise"><strong>Tyvin Tandy</strong><span>Audio Design</span></li>
       </ul>
@@ -176,11 +287,11 @@
     </div>
   </section>
 
-  <!-- ===== 03 Core loop ===== -->
+  <!-- ===== 05 Core loop ===== -->
   <section class="cs-section">
     <div class="cs-grid">
       <div class="cs-head">
-        <span class="cs-index">03</span>
+        <span class="cs-index">05</span>
         <h2 class="cs-h2">How the core loop works</h2>
       </div>
       <div class="cs-body" data-reveal="slide">
@@ -217,11 +328,11 @@
     </div>
   </section>
 
-  <!-- ===== 04 Playtesting ===== -->
+  <!-- ===== 06 Playtesting ===== -->
   <section class="cs-section">
     <div class="cs-grid">
       <div class="cs-head">
-        <span class="cs-index">04</span>
+        <span class="cs-index">06</span>
         <h2 class="cs-h2">What playtesting told us</h2>
       </div>
       <div class="cs-body">
@@ -265,11 +376,11 @@
     </div>
   </section>
 
-  <!-- ===== 05 Going forward ===== -->
+  <!-- ===== 07 Going forward ===== -->
   <section class="cs-section">
     <div class="cs-grid">
       <div class="cs-wide" data-reveal="slide">
-        <span class="cs-statement-label">05 &nbsp;What it told us going forward</span>
+        <span class="cs-statement-label">06 &nbsp;What it told us going forward</span>
         <p class="cs-statement-text">Almost everything this round touched was <span class="cs-hl">UI and UX</span>, not content or scope.</p>
       </div>
       <div class="cs-body" data-reveal="slide">
@@ -296,7 +407,8 @@
 <footer class="cs-footer" id="contact">
   <div class="cs-footer-inner">
     <h2 class="cs-chat">Let&rsquo;s chat</h2>
-    <p class="cs-footer-text">I&rsquo;m open to roles in game development, game reliability and QA, and UX. If you&rsquo;re hiring, I&rsquo;d love to hear from you.</p>
+    <p class="cs-footer-text">I&rsquo;m looking for game design and AI prototyping roles, and I do UX work too. If you&rsquo;re hiring, I&rsquo;d love to hear from you.</p>
+    <p class="cs-footer-email"><a href="mailto:ederyepe777@gmail.com">ederyepe777@gmail.com</a></p>
     <div class="cs-actions">
       <a class="cs-button cs-button--icon" href="mailto:ederyepe777@gmail.com" data-icon="email" aria-label="Email ederyepe777@gmail.com"></a>
       <a class="cs-button cs-button--icon" href="https://linkedin.com/in/eder-yepez-cuevas-260156210" data-icon="linkedin" aria-label="LinkedIn"></a>
@@ -310,6 +422,7 @@
   </div>
 </footer>
 
+<script src="js/soundtrack.js" defer></script>
 <script src="js/project.js"></script>
 <script src="js/voxel.js" defer></script>
 <script src="js/mt-page.js" defer></script>

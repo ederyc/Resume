@@ -882,7 +882,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.15) 20%, rgba(0, 0, 0, 0.8) 100%);
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.25) 10%, rgba(0, 0, 0, 0.92) 100%);
   transition: background-color 0.6s var(--ease-ui);
 }
 
@@ -1238,3 +1238,432 @@
   .cs-button svg { transition: none; }
   .cs-next-card:hover img { transform: none; }
 }
+
+/* ---------- Footer email, written out (reviewers copy it; an icon alone hides it) ---------- */
+
+.cs-footer-email {
+  margin-top: 18px;
+  font-family: var(--mono);
+  font-size: clamp(15px, 1.2vw, 18px);
+}
+
+.cs-footer-email a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: rgba(var(--cs-accent-rgb), 0.45);
+  text-underline-offset: 4px;
+}
+
+.cs-footer-email a:hover,
+.cs-footer-email a:focus-visible { color: var(--cs-accent); text-decoration-color: currentColor; }
+
+/* ---------- Click to enlarge (js/project.js) ---------- */
+
+.cs-figure img.is-zoomable,
+.cs-band img.is-zoomable { cursor: zoom-in; }
+
+.cs-lightbox {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: clamp(16px, 4vw, 56px);
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+}
+
+.cs-lightbox[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.cs-lightbox::backdrop { background: rgba(0, 0, 0, 0.98); }
+
+.cs-lightbox-img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100dvh - 140px);
+  width: auto;
+  height: auto;
+  border-radius: 10px;
+  cursor: zoom-out;
+}
+
+.cs-lightbox-img.is-pixelated { image-rendering: pixelated; min-width: min(100%, 720px); }
+
+.cs-lightbox-caption {
+  max-width: 60em;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  text-align: center;
+  color: var(--ink-soft);
+}
+
+.cs-lightbox-close {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(var(--cs-accent-rgb), 0.35);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.6);
+  color: var(--ink);
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.cs-lightbox-close:hover,
+.cs-lightbox-close:focus-visible { border-color: var(--cs-accent); }
+
+/* ---------- Clips: short silent loops (js/project.js plays them in view) ---------- */
+
+.cs-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  background: var(--bg-raised);
+}
+
+.cs-video--narrow { max-width: 420px; }
+
+/* ---------- MageTender: how the fight works ---------- */
+
+.cs-rules {
+  margin: 1.6em 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: rule;
+}
+
+.cs-rules li {
+  position: relative;
+  padding: 0 0 0 2.6em;
+  font-size: clamp(16px, 1.15vw, 18px);
+  line-height: 1.7;
+  color: var(--cs-body);
+}
+
+.cs-rules li + li { margin-top: 0.9em; }
+
+.cs-rules li::before {
+  counter-increment: rule;
+  content: counter(rule, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 0.2em;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--ink-faint);
+}
+
+.cs-rules strong { color: var(--ink); font-weight: 600; }
+
+/* A table of real numbers: the tuning history, the alert rules. */
+.cs-table-wrap {
+  margin-top: 1.6em;
+  overflow-x: auto;
+  border-top: 1px solid var(--line);
+}
+
+.cs-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--cs-body);
+}
+
+.cs-table caption {
+  padding: 14px 0 6px;
+  text-align: left;
+  font-size: 14px;
+  color: var(--ink-soft);
+  caption-side: bottom;
+}
+
+.cs-table th,
+.cs-table td {
+  padding: 12px 16px 12px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.cs-table thead th {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.cs-table td:first-child,
+.cs-table .is-num { font-family: var(--mono); font-size: 13.5px; white-space: nowrap; color: var(--ink-soft); }
+.cs-table .is-num { text-align: right; }
+.cs-table strong { color: var(--ink); font-weight: 600; }
+
+/* The fight theme. */
+/* ---------- The music player (magetender.html #music, js/soundtrack.js) ----------
+   --beat (0 to 1) follows the bass while a track plays: the button glows, the mug hops
+   and the bars by the playhead bounce. It stays 0 with reduced motion. */
+.st {
+  --beat: 0;
+  --st-gold: #F0C25E;
+  --st-rose: #E2789A;
+  --st-violet: #A884F0;
+  position: relative;
+  margin-top: 2.4em;
+  padding: clamp(18px, 2.4vw, 28px);
+  border: 1px solid #262320;
+  border-radius: 22px;
+  background:
+    radial-gradient(120% 90% at 0% 0%, rgba(240, 194, 94, calc(0.10 + var(--beat) * 0.10)) 0%, transparent 55%),
+    radial-gradient(90% 80% at 100% 100%, rgba(168, 132, 240, 0.10) 0%, transparent 60%),
+    #0C0B0A;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.st-deck {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 18px 22px;
+}
+.st-deck[hidden] { display: none; }
+
+.st-play {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #F6D27A, var(--st-gold) 45%, #D9973A);
+  color: #1A1206;
+  cursor: pointer;
+  transform: scale(calc(1 + var(--beat) * 0.07));
+  box-shadow:
+    0 0 0 calc(var(--beat) * 10px) rgba(240, 194, 94, calc(var(--beat) * 0.18)),
+    0 14px 34px -12px rgba(240, 194, 94, calc(0.55 + var(--beat) * 0.35)),
+    inset 0 2px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -3px 0 rgba(120, 70, 10, 0.35);
+  transition: filter var(--motion-fast) ease;
+}
+.st-play:hover { filter: brightness(1.08); }
+.st-play:active { transform: scale(0.92); transition: transform 80ms ease; }
+.st-play:focus-visible { outline: 2px solid var(--st-gold); outline-offset: 12px; }
+.st-icon { width: 30px; height: 30px; fill: currentColor; }
+.st-icon-pause, .st.is-playing .st-icon-play { display: none; }
+.st.is-playing .st-icon-pause { display: block; }
+.st-icon-play { margin-left: 4px; }
+
+/* The progress ring around the button. */
+.st-ring {
+  position: absolute;
+  inset: -9px;
+  width: calc(100% + 18px);
+  height: calc(100% + 18px);
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+.st-ring circle { fill: none; stroke-width: 3; }
+.st-ring-track { stroke: #2E2A25; }
+.st-ring-fill {
+  stroke: var(--st-gold);
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+}
+
+.st-now { min-width: 0; }
+.st-now p { margin: 0; }
+.st-kicker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.st-mug {
+  width: 30px;
+  height: 30px;
+  image-rendering: pixelated;
+  transform-origin: 50% 100%;
+  transform: translateY(calc(var(--beat) * -7px)) rotate(calc(var(--beat) * -10deg)) scale(calc(1 + var(--beat) * 0.12), calc(1 - var(--beat) * 0.04));
+}
+.st-title {
+  margin-top: 4px !important;
+  font-family: var(--serif);
+  font-size: clamp(24px, 2.4vw, 32px);
+  line-height: 1.15;
+  color: var(--ink);
+}
+.st-time {
+  margin-top: 6px !important;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+}
+
+.st-wave {
+  position: relative;
+  grid-column: 1 / -1;
+  height: 76px;
+  margin-top: 6px;
+  border-radius: 8px;
+  cursor: pointer;
+  touch-action: none;
+}
+.st-wave canvas { display: block; width: 100%; height: 100%; }
+.st-wave:focus-visible { outline: 2px solid var(--st-gold); outline-offset: 6px; }
+.st-hover {
+  position: absolute;
+  top: -30px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: #F3EEDD;
+  color: #14110A;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  transform: translateX(-50%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--motion-fast) ease;
+}
+.st-hover.is-on { opacity: 1; }
+
+/* The track list. Without JavaScript each row keeps its own audio controls. */
+.st-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.st-ready .st-list { margin-top: 20px; border-top: 1px solid #24211E; padding-top: 8px; }
+.st-track { padding: 10px 0; }
+.st-ready .st-track { padding: 0; }
+.st-track audio { display: block; width: 100%; margin-top: 10px; color-scheme: dark; }
+.st-track audio[hidden] { display: none; }
+.st-track-name b { color: var(--ink); font-weight: 600; }
+.st-track-name span { color: var(--ink-faint); }
+.st-track-len {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-faint);
+}
+.st:not(.st-ready) .st-track-len { margin-left: 8px; }
+
+.st-track-btn {
+  display: grid;
+  grid-template-columns: 34px 1fr auto;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 12px 12px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--cs-body);
+  font: inherit;
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--motion-fast) ease, transform var(--motion-fast) var(--ease-out-quart);
+}
+.st-track-btn:hover { background: rgba(255, 255, 255, 0.04); }
+.st-track-btn:active { transform: scale(0.985); }
+.st-track-btn:focus-visible { outline: 2px solid var(--st-gold); outline-offset: 2px; }
+.st-track-name { display: flex; flex-wrap: wrap; gap: 2px 10px; }
+.st-track.is-current .st-track-btn { background: rgba(240, 194, 94, 0.07); }
+.st-track.is-current .st-track-name b { color: var(--st-gold); }
+
+.st-track-num {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 22px;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--ink-faint);
+}
+/* The little equalizer replaces the number on the playing track. Its bars follow the music. */
+.st-eq {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3px;
+}
+.st-eq i {
+  display: block;
+  width: 4px;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--st-gold);
+  transform-origin: 50% 100%;
+  transform: scaleY(0.25);
+}
+.st-track.is-playing .st-track-digit { visibility: hidden; }
+.st-track.is-playing .st-eq { display: flex; }
+.st-track.is-playing .st-eq i:nth-child(1) { transform: scaleY(calc(0.2 + var(--b1, 0.5) * 0.8)); }
+.st-track.is-playing .st-eq i:nth-child(2) { transform: scaleY(calc(0.2 + var(--b2, 0.8) * 0.8)); background: var(--st-rose); }
+.st-track.is-playing .st-eq i:nth-child(3) { transform: scaleY(calc(0.2 + var(--b3, 0.4) * 0.8)); background: var(--st-violet); }
+@media (prefers-reduced-motion: reduce) {
+  .st-track.is-playing .st-eq i { transform: scaleY(0.6); }
+}
+
+@media (max-width: 560px) {
+  .st-play { width: 68px; height: 68px; }
+  .st-icon { width: 26px; height: 26px; }
+  .st-wave { height: 64px; }
+  .st-track-btn { grid-template-columns: 26px 1fr auto; gap: 10px; padding: 12px 8px; }
+}
+
+/* A quick summary at the top of a long case study. */
+.cs-glance {
+  margin: 2em 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.cs-glance li {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: clamp(16px, 1.15vw, 18px);
+  line-height: 1.6;
+  color: var(--cs-body);
+}
+
+.cs-glance b {
+  display: inline-block;
+  min-width: 7.5em;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.cs-body .cs-rules + p { margin-top: 1.4em; }
+.cs-body .cs-glance + * { margin-top: 1.4em; }

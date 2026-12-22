@@ -104,6 +104,12 @@
       <div class="cs-body" data-reveal="slide">
         <p class="cs-lead"><strong>Elaborate Backgrounds is a browser editor for making your own looping stop-motion wallpapers.</strong> A scene is a stack of layers at different depths. Pieces come from a built-in store or are drawn and cut by hand, and a finished loop exports as a still, a video that loops exactly, or a live wallpaper file.</p>
         <p>No photos and no AI image generation: every picture is drawn by code. It&rsquo;s a self-directed project, still in progress, and nobody but me has used it yet.</p>
+        <ul class="cs-glance">
+          <li><b>The problem</b> A scene can have 30-plus layers. How do you see what&rsquo;s in front of what?</li>
+          <li><b>My answer</b> Numbered, depth-colored layers and a depth view that magnifies like a dock.</li>
+          <li><b>How I built it</b> I directed the design; Claude Code wrote the code and 92 browser checks.</li>
+          <li><b>What it caught</b> A bug that could erase someone&rsquo;s work, fixed before anyone else used it.</li>
+        </ul>
       </div>
       <dl class="cs-meta">
         <div data-reveal="rise">
@@ -112,7 +118,7 @@
         </div>
         <div data-reveal="rise">
           <dt>Tools</dt>
-          <dd>HTML, CSS, JavaScript, WebGL2</dd>
+          <dd>HTML, CSS, JavaScript, WebGL2, Claude Code</dd>
         </div>
         <div data-reveal="rise">
           <dt>Timeline</dt>
@@ -169,9 +175,9 @@
           <li data-reveal="slide"><strong>Depth colors.</strong> Layers are colored the way haze cools distant hills: blue-violet for far, through cyan and green, to yellow and coral for near. The same color shows up in five places, including the row&rsquo;s edge, its number and the layer chip on any piece you select.</li>
           <li data-reveal="slide"><strong>A depth view.</strong> Above the list, every layer stands as a card on a floor, far on the left and the camera on the right.</li>
         </ul>
-        <figure class="cs-figure cs-figure--inline" data-reveal="fade">
-          <img src="assets/images/elaborate-backgrounds/depth-view.webp" alt="The Layers panel up close. In the depth view, a row of tilted cards runs from far to near, and the card for the Shallows layer has turned to face the viewer, larger, with its name above it. Below, rows 1 to 4 each have a colored number sticker, a thumbnail, a piece count and badges" width="544" height="840" loading="lazy">
-          <figcaption>Pointing at the Shallows card turns it to face you.</figcaption>
+        <figure class="cs-figure cs-figure--inline cs-video" data-reveal="fade">
+          <video src="assets/images/elaborate-backgrounds/depth-view.mp4" poster="assets/images/elaborate-backgrounds/depth-view-poster.jpg" width="560" height="840" muted loop playsinline controls preload="metadata" aria-label="The pointer sweeps across the depth view, cards spreading and turning to face it, then hovers rows in the layer list"></video>
+          <figcaption>Sweeping the pointer across Beach day&rsquo;s depth view, then hovering rows in the list. Recorded in the live demo.</figcaption>
         </figure>
       </div>
 
@@ -339,19 +345,19 @@
 
       <div class="cs-body" data-reveal="slide">
         <h3>Credits</h3>
-        <p>Concept, creative direction, art direction and design by Eder Yepez Cuevas. The code was written with help from Claude, Anthropic&rsquo;s AI coding assistant.</p>
+        <p>Concept, creative direction, art direction and design by Eder Yepez Cuevas. The code was written by Claude Code, Anthropic&rsquo;s AI coding assistant, under my direction.</p>
       </div>
     </div>
   </section>
 
   <!-- ===== Next project ===== -->
   <section class="cs-next" aria-label="Next project">
-    <a class="cs-next-card" href="haul-board.html" data-reveal="fade">
-      <img src="assets/images/haul-board/hero.webp" alt="" width="1600" height="1060" loading="lazy">
+    <a class="cs-next-card" href="magetender.html" data-reveal="fade">
+      <img src="assets/images/magetender/hero-combat.webp" alt="" width="1920" height="1080" loading="lazy">
       <span>
         <span class="cs-next-kicker">Next project</span>
-        <span class="cs-next-title">Haul Board</span>
-        <span class="cs-next-sub">A dispatch board that catches conflicts while you drag</span>
+        <span class="cs-next-title">MageTender</span>
+        <span class="cs-next-sub">Mix the right drink, or defend the bar</span>
       </span>
       <span class="cs-next-arrow" aria-hidden="true"><svg><use href="#icon-arrow"></use></svg></span>
     </a>
@@ -362,7 +368,8 @@
 <footer class="cs-footer" id="contact">
   <div class="cs-footer-inner">
     <h2 class="cs-chat">Let&rsquo;s chat</h2>
-    <p class="cs-footer-text">I&rsquo;m open to roles in game development, game reliability and QA, and UX. If you&rsquo;re hiring, I&rsquo;d love to hear from you.</p>
+    <p class="cs-footer-text">I&rsquo;m looking for game design and AI prototyping roles, and I do UX work too. If you&rsquo;re hiring, I&rsquo;d love to hear from you.</p>
+    <p class="cs-footer-email"><a href="mailto:ederyepe777@gmail.com">ederyepe777@gmail.com</a></p>
     <div class="cs-actions">
       <a class="cs-button cs-button--icon" href="mailto:ederyepe777@gmail.com" data-icon="email" aria-label="Email ederyepe777@gmail.com"></a>
       <a class="cs-button cs-button--icon" href="https://linkedin.com/in/eder-yepez-cuevas-260156210" data-icon="linkedin" aria-label="LinkedIn"></a>

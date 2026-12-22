@@ -727,6 +727,11 @@ a:focus-visible .hover-frame::after {
   pointer-events: none;
 }
 
+/* The full overhang needs about 1040px (760 + 2 x (15% + 24px)); below that, keep it inside the window. */
+@media (max-width: 1080px) {
+  .shelf { --plank-out: 3%; --canvas-out: 16px; }
+}
+
 @media (max-width: 760px) {
   .shelf { --plank-out: 3%; --canvas-out: 16px; --plank-h: 30px; }
   .shelf-plank::before { left: 4%; }
@@ -1787,6 +1792,8 @@ main > .category:focus { outline: none; }
   .hero-lede { font-size: 17px; }
   /* phones: the scene behind the text is busy, so the lede keeps only its first sentence */
   .hero-lede-more { display: none; }
+  /* and the eyebrow drops the place, so the role fits on one line */
+  .hero-eyebrow-place { display: none; }
   .hero-credit { font-size: 12px; }
 }
 

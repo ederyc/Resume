@@ -102,4 +102,75 @@
     button.insertAdjacentHTML('afterbegin', `<span class="cs-ico cs-ico--${button.dataset.icon}" aria-hidden="true">${svg}</span>`);
     if (button.classList.contains('cs-button--icon')) button.insertAdjacentHTML('beforeend', RING);
   });
+
+  // ---------- Click to enlarge ----------
+  // Every screenshot opens full size in a dialog, with its caption. Escape, the close button,
+  // or a click anywhere closes it, and focus goes back to the image that opened it.
+
+  const zoomable = [...document.querySelectorAll('.cs-figure img, .cs-band img')]
+    .filter((img) => !img.closest('a, button'));
+  if (zoomable.length && typeof HTMLDialogElement === 'function') {
+    const dialog = document.createElement('dialog');
+    dialog.className = 'cs-lightbox';
+    dialog.setAttribute('aria-label', 'Enlarged image');
+    dialog.innerHTML = '<button class="cs-lightbox-close" type="button" aria-label="Close">&times;</button>' +
+      '<img class="cs-lightbox-img" alt=""><p class="cs-lightbox-caption"></p>';
+    document.body.append(dialog);
+    const big = dialog.querySelector('.cs-lightbox-img');
+    const caption = dialog.querySelector('.cs-lightbox-caption');
+    let opener = null;
+
+    const open = (img) => {
+      opener = img;
+      big.src = img.currentSrc || img.src;
+      big.alt = img.alt;
+      big.classList.toggle('is-pixelated', Boolean(img.closest('.is-pixel')));
+      const figcaption = img.closest('figure')?.querySelector('figcaption');
+      caption.textContent = figcaption ? figcaption.textContent.trim() : '';
+      caption.hidden = !caption.textContent;
+      dialog.showModal();
+    };
+
+    zoomable.forEach((img) => {
+      img.classList.add('is-zoomable');
+      img.tabIndex = 0;
+      img.setAttribute('role', 'button');
+      img.setAttribute('aria-label', `Enlarge image: ${img.alt || 'screenshot'}`);
+      img.addEventListener('click', () => open(img));
+      img.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(img); }
+      });
+    });
+
+    dialog.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', () => { if (opener) opener.focus({ preventScroll: true }); });
+  }
+
+  // ---------- Clips ----------
+  // Short, silent loops play while they're on screen and pause when they leave. Each keeps
+  // its controls, and a clip someone paused stays paused. With reduced motion nothing
+  // autoplays: the poster shows and the controls start it.
+
+  const clips = document.querySelectorAll('.cs-video video');
+  clips.forEach((video) => {
+    video.muted = true;
+    video.addEventListener('pause', () => {
+      if (video.dataset.autoPause) delete video.dataset.autoPause;
+      else if (!video.ended) video.dataset.userPaused = '1';
+    });
+    video.addEventListener('play', () => delete video.dataset.userPaused);
+  });
+  if (clips.length && canObserve && !reduceMotion) {
+    const clipObserver = new IntersectionObserver((entries) => {
+      entries.forEach(({ target: video, isIntersecting }) => {
+        if (isIntersecting) {
+          if (!video.dataset.userPaused) video.play().catch(() => {});
+        } else if (!video.paused) {
+          video.dataset.autoPause = '1';
+          video.pause();
+        }
+      });
+    }, { threshold: 0.35 });
+    clips.forEach((video) => clipObserver.observe(video));
+  }
 })();

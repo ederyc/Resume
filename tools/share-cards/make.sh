@@ -24,7 +24,6 @@ mkdir -p "$a/share" "$a/icons"
 # card <source image> <name> <title> <subtitle> <anchorY: 0 keeps the top, 1 the bottom>
 card() { ./cards project "$a/images/$1" "$a/share/$2.jpg" "$3" "$4" "$5"; }
 card magetender/hero.webp            magetender            "MageTender"            "Eder Yepez Cuevas · Out now on Steam"         0.2
-card haul-board/hero.webp            haul-board            "Haul Board"            "Eder Yepez Cuevas · UX/UI concept"            0
 card elaborate-backgrounds/beach-day.webp elaborate-backgrounds "Elaborate Backgrounds" "Eder Yepez Cuevas · Browser wallpaper editor" 0.5
 
 echo "done: assets/share/"

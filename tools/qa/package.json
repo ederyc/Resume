@@ -1,0 +1,8 @@
+{
+  "name": "portfolio-qa",
+  "private": true,
+  "description": "Browser checks for the portfolio site. Run: sh tools/qa/run.sh",
+  "dependencies": {
+    "puppeteer-core": "^23.11.1"
+  }
+}

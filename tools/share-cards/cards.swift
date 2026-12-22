@@ -70,7 +70,7 @@ case "home":
     let name = font("Fraunces-600.ttf", 84)
     text("Eder Yepez", name, ink, at: NSPoint(x: x, y: 400))
     text("Cuevas", name, ink, at: NSPoint(x: x, y: 306))
-    text("Game developer and designer", font("PlexSans-500.ttf", 28), inkSoft, at: NSPoint(x: x + 3, y: 258))
+    text("Game designer · AI prototyping", font("PlexSans-500.ttf", 28), inkSoft, at: NSPoint(x: x + 3, y: 258))
   }, args[3])
 
 case "project":

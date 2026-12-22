@@ -18,8 +18,8 @@ No build step, no dependencies. Plain HTML, CSS, and JS.
   Clicking one tosses it down the page onto that section's pedestal (`js/shelf.js`).
 - **Game Design:** the MageTender feature card, with its tossable 3D ingredients
   (`js/magetender.js`).
-- **UX/UI:** Elaborate Backgrounds and Haul Board, each in a "slab" window
-  that plays a live preview when it scrolls into view.
+- **UX/UI:** Elaborate Backgrounds, in a "slab" window that plays a live preview when it
+  scrolls into view.
 - **Creative Coding:** hidden (commented out in `index.html`, with its nav link and shelf slot) until Lil Music Guy has its preview clip and page.
 - Each section header has its shelf object standing on a small wooden plinth, drawn in
   3D with the same models as the shelf (`js/shelf.js`). It sways, turns a little as you
@@ -36,8 +36,24 @@ always sits exactly on the real pointer. It stays off (the system cursor stays) 
 and pen, with reduced motion, forced colours or increased contrast, over text fields and
 iframes, and when `localStorage.cursor` is `"system"`.
 
-**Case-study pages** (dark theme, `css/case-study.css`): `magetender.html`,
-`elaborate-backgrounds.html`, `haul-board.html`.
+**Case-study pages** (dark theme, `css/case-study.css`): `magetender.html` and
+`elaborate-backgrounds.html`. Each one's next-project link goes to the other.
+
+Shared on every case study (`js/project.js`): each screenshot enlarges in a dialog on click or
+Enter (`.cs-lightbox`), and short clips in `.cs-video` play muted while on screen, keep their
+controls, stay paused once someone pauses them, and never autoplay with reduced motion. Each page
+opens with an "at a glance" list (`.cs-glance`) for reviewers skimming in a minute or two, and the
+footer writes the email address out as text.
+
+**MageTender's combat section** (`#combat`): a 7-second fight clip cut from the Steam teaser
+(`assets/images/magetender/combat.mp4`), the fight's rules, and a tuning table built from Eder's
+commits to the team repo.
+
+**MageTender's music section** (`#music`): a two-track player for the title theme and the fight
+theme (`assets/audio/`). `js/soundtrack.js` draws each track's waveform from peaks stored in the
+page (`data-peaks`, made with `tools/audio/peaks.py`), fills it as the track plays, seeks on click,
+drag or the arrow keys, and pulses the play button with the bass. With reduced motion the pulse
+and bounce are off. Without JavaScript the plain audio controls show.
 
 The "Let's chat" footer buttons get animated icons (envelope opens, LinkedIn badge flips,
 GitHub cat peeks, resume page writes itself) from `data-icon`, added by `js/project.js`.
@@ -90,11 +106,27 @@ another case-study page.
 The tags need absolute URLs. If the site moves (a custom domain, a renamed repo), replace
 `https://ederyc.github.io/Resume/` in every page.
 
+## QA and review agents
+
+`sh tools/qa/run.sh` serves the site and checks every page at 390, 768 and 1440 px wide in
+headless Chrome: script errors, missing files and anchors, sideways scrolling, images and clips
+that fail, links that open new tabs, the email written out on every page, the lightbox, and the
+404. Add `--external` to check outside links too. Screenshots land in `tools/qa/out/` (ignored).
+It needs Google Chrome and Node; `puppeteer-core` installs into `tools/qa/` on first run.
+
+`.claude/agents/` holds review agents for Claude Code: `portfolio-qa` (technical QA),
+three hiring managers (`hiring-manager-game-design`, `hiring-manager-ux`,
+`hiring-manager-ai-engineer`), `portfolio-checklist-review` (scores the site against
+`tools/qa/portfolio-checklist.md`) and `claims-auditor` (fact-checks the site and resume against
+each other and the source projects). They read `tools/qa/review-notes.md` first, which lists what's
+already decided. Update that file when a decision changes.
+
 ## Before you publish
 
-- **Resume:** the "Resume" links point to `assets/resume.pdf`. Replace that file (same
-  name) to update it.
-- **Contact info:** email, LinkedIn, GitHub and Steam are in the footers. The phone number
+- **Resume:** the "Resume" links point to `assets/resume.pdf`. It's built from
+  `~/Projects/JobHunt/resume/resume-portfolio.html` with JobHunt's `scripts/build.sh` (which
+  checks it's one page); replace the file (same name) to update it.
+- **Contact info:** email (written out as text), LinkedIn, GitHub and Steam are in the footers. The phone number
   is deliberately left off the public site to cut down on scraping and spam.
 - **Fonts:** Fraunces, IBM Plex Sans and IBM Plex Mono load from Google Fonts, so they
   need a connection.
