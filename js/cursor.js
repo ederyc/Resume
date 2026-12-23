@@ -385,7 +385,7 @@
     b.setAttribute('aria-hidden', 'true');
     b.style.transform = `translate(${bx - 20}px, ${by - 20}px)`;
     b.innerHTML = BURST_SVG;
-    document.body.appendChild(b);
+    host().appendChild(b);
     setTimeout(() => b.remove(), 400);
   }
 
@@ -453,7 +453,24 @@
     });
   }
 
+  // A modal dialog (the case studies' image lightbox) is drawn in the browser's top layer, above
+  // everything in the page, so the cursor would vanish behind it. While one is open, the cursor
+  // lives inside it; when it closes, the cursor goes back to the page.
+  function host() {
+    const open = document.querySelectorAll('dialog[open]');
+    for (let i = open.length - 1; i >= 0; i--) {
+      let modal = true;
+      try { modal = open[i].matches(':modal'); } catch (e) { /* older browsers: treat it as modal */ }
+      if (modal) return open[i];
+    }
+    return document.body;
+  }
+  function rehome() {
+    const h = host();
+    if (root.parentNode !== h) h.appendChild(root);
+  }
   document.body.appendChild(root);
+  new MutationObserver(rehome).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['open'] });
   const listening = new AbortController();
   const opts = { passive: true, signal: listening.signal };
   window.addEventListener('scroll', onScroll, opts);
